@@ -1,0 +1,8 @@
+{
+  "model_path": "models/vosk-model-small-ru-0.22",
+  "voice_enabled": true,
+  "voice_rate": 220,
+  "voice_volume": 0.9,
+  "voice_message_drag_up_pixels": 160,
+  "command_timeout_seconds": 8
+}

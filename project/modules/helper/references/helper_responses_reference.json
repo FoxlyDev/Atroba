@@ -1,0 +1,1356 @@
+{
+  "schema_version": 1,
+  "title": "Helper — справочник озвучиваемых ответов",
+  "generated_from": [
+    "main.py",
+    "data/helper/*.json",
+    "protocols/runtime_control.py"
+  ],
+  "how_speech_works": [
+    "Если вызов helper_response использует один из событий wake/open/shutdown/opened_file/error/choose, видимая строка и озвучивание берутся из voice_profiles активного профиля. Если локальная звуковая запись отсутствует, та же фраза произносится локальным TTS.",
+    "Если событие не используется, Helper произносит speech_text, если он задан; иначе произносит message. Некоторые ответы динамические и содержат значения команды, времени или результата.",
+    "В main.py некоторые диагностические подробности печатаются в консоль отдельно от озвучиваемой короткой фразы.",
+    "Если в динамическом ответе есть целое число, main.py по возможности собирает его из MP3-компонентов sounds/{voice_pack}/numbers/; если комплект неполный — использует локальный TTS для всего числа. Дробные числа остаются на локальном TTS."
+  ],
+  "voice_profile_phrases": {
+    "Jarvis": {
+      "wake_words": [
+        "джарвис",
+        "жарвис",
+        "джарвес"
+      ],
+      "phrases": {
+        "wake": "К вашим услугам, сэр.",
+        "open": "Как пожелаете, сэр.",
+        "shutdown": "Выключаюсь. До встречи.",
+        "opened_file": "Открыл файл.",
+        "error": "Не удалось выполнить команду.",
+        "choose": "Выбери номер варианта."
+      }
+    },
+    "Eva": {
+      "wake_words": [
+        "ева"
+      ],
+      "phrases": {
+        "wake": "Привет-привет",
+        "open": "Конечно! Уже выполняю.",
+        "shutdown": "Отключаюсь.",
+        "opened_file": "Открыла тебе файл",
+        "error": "Не получилось выполнить команду",
+        "choose": "Выбери тот вариант, который нужен."
+      }
+    }
+  },
+  "core_response_events": [
+    {
+      "id": "wake",
+      "meaning": "Пользователь произнёс только слово активации.",
+      "spoken_by_profile": true,
+      "phrases": {
+        "Jarvis": "К вашим услугам, сэр.",
+        "Eva": "Привет-привет"
+      }
+    },
+    {
+      "id": "success",
+      "meaning": "Успешное открытие/закрытие окна или выполнение действия с sound_file=open.",
+      "spoken_by_profile": true,
+      "phrases": {
+        "Jarvis": "Как пожелаете, сэр.",
+        "Eva": "Конечно! Уже выполняю."
+      }
+    },
+    {
+      "id": "shutdown",
+      "meaning": "Завершение Jarvis.",
+      "spoken_by_profile": true,
+      "phrases": {
+        "Jarvis": "Выключаюсь. До встречи.",
+        "Eva": "Отключаюсь."
+      }
+    },
+    {
+      "id": "opened_file",
+      "meaning": "Успешное открытие файла, если вызывающий обработчик использует sound_file=opened_file.",
+      "spoken_by_profile": true,
+      "phrases": {
+        "Jarvis": "Открыл файл.",
+        "Eva": "Открыла тебе файл"
+      }
+    },
+    {
+      "id": "error",
+      "meaning": "Типовая ошибка при sound_file=error.",
+      "spoken_by_profile": true,
+      "phrases": {
+        "Jarvis": "Не удалось выполнить команду.",
+        "Eva": "Не получилось выполнить команду"
+      }
+    },
+    {
+      "id": "choose",
+      "meaning": "Предложение выбрать вариант при sound_file=choose.",
+      "spoken_by_profile": true,
+      "phrases": {
+        "Jarvis": "Выбери номер варианта.",
+        "Eva": "Выбери тот вариант, который нужен."
+      }
+    }
+  ],
+  "sound_file_mapping": {
+    "wake": "sounds/{voice_pack}/1.mp3",
+    "open": "sounds/{voice_pack}/2.mp3",
+    "shutdown": "sounds/{voice_pack}/3.mp3",
+    "opened_file": "sounds/{voice_pack}/4.mp3",
+    "error": "sounds/{voice_pack}/5.mp3",
+    "choose": "sounds/{voice_pack}/6.mp3",
+    "number_components": "sounds/{voice_pack}/numbers/<component>.mp3"
+  },
+  "response_call_sites": [
+    {
+      "source_line": 745,
+      "console_message_template": "Хорошо, напомню через {duration_label}: {message}.",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "speech_text_argument",
+        "template": "Хорошо, напомню через {duration_label}."
+      }
+    },
+    {
+      "source_line": 763,
+      "console_message_template": "Напоминание. {message}",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "message_argument",
+        "template": "Напоминание. {message}"
+      }
+    },
+    {
+      "source_line": 1369,
+      "console_message_template": "error",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 1372,
+      "console_message_template": "result or 'Не удалось получить погоду.'",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "dynamic_expression",
+        "expression": "result or 'Не удалось получить погоду.'"
+      }
+    },
+    {
+      "source_line": 1458,
+      "console_message_template": "Список Telegram-контактов не настроен. Добавь telegram_contacts в data/helper/telegram.json или назови публичный username.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 1465,
+      "console_message_template": "Не нашёл контакт «{target}» в telegram_contacts в data/helper/telegram.json.{note}",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 1475,
+      "console_message_template": "Открываю чат Telegram с {display_name}.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 1482,
+      "console_message_template": "Не удалось открыть ссылку Telegram. Проверь, установлен ли Telegram Desktop.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 1926,
+      "console_message_template": "Не удалось открыть",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "message_argument",
+        "template": "Не удалось открыть"
+      }
+    },
+    {
+      "source_line": 1939,
+      "console_message_template": "Открыл папку.",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "message_argument",
+        "template": "Открыл папку."
+      }
+    },
+    {
+      "source_line": 1941,
+      "console_message_template": "Открыл файл.",
+      "sound_event": "opened_file",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "opened_file",
+        "profile_phrases": {
+          "Jarvis": "Открыл файл.",
+          "Eva": "Открыла тебе файл"
+        }
+      }
+    },
+    {
+      "source_line": 2070,
+      "console_message_template": "Запускаю {alias}.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 2329,
+      "console_message_template": "Скажи название уже открытого окна. Например: «открой окно Telegram». ",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2339,
+      "console_message_template": "Не удалось найти окно.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2344,
+      "console_message_template": "Не нашёл уже открытого окна «{target}». Новое приложение не запускал.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2354,
+      "console_message_template": "Нашёл несколько окон. Сразу скажи «выбери один», «выбери два» или другой номер — слово активации повторять не нужно.",
+      "sound_event": "choose",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "choose",
+        "profile_phrases": {
+          "Jarvis": "Выбери номер варианта.",
+          "Eva": "Выбери тот вариант, который нужен."
+        }
+      }
+    },
+    {
+      "source_line": 2367,
+      "console_message_template": "Переключился на уже открытое окно «{selected['title']}».",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 2369,
+      "console_message_template": "Нашёл окно «{selected['title']}», но Windows не разрешила переключиться на него. Попробуй щёлкнуть по окну вручную.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2393,
+      "console_message_template": "Скажи, какое окно свернуть.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2399,
+      "console_message_template": "Не удалось свернуть окно",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2432,
+      "console_message_template": "Не нашёл открытого окна «{target}».",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2440,
+      "console_message_template": "Нашёл несколько окон. Сразу скажи «выбери один», «выбери два» или «отмена» — слово активации повторять не нужно.",
+      "sound_event": "choose",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "choose",
+        "profile_phrases": {
+          "Jarvis": "Выбери номер варианта.",
+          "Eva": "Выбери тот вариант, который нужен."
+        }
+      }
+    },
+    {
+      "source_line": 2443,
+      "console_message_template": "Свернул окно «{matches[0]['title']}».",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 2445,
+      "console_message_template": "Не удалось подтвердить сворачивание окна «{matches[0]['title']}».",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2627,
+      "console_message_template": "Не удалось закрыть",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "message_argument",
+        "template": "Не удалось закрыть"
+      }
+    },
+    {
+      "source_line": 2654,
+      "console_message_template": "{display_name} уже выключен.",
+      "sound_event": "close_success",
+      "spoken_line": {
+        "source": "speech_text_argument",
+        "template": "Уже выключено."
+      }
+    },
+    {
+      "source_line": 2672,
+      "console_message_template": "Полностью закрыл {display_name}.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 2676,
+      "console_message_template": "Не удалось закрыть",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2867,
+      "console_message_template": "Не удалось найти Telegram Desktop. Проверь путь приложения в data/helper/applications.json.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2881,
+      "console_message_template": "Telegram запущен, но видимое окно клиента не найдено.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2895,
+      "console_message_template": "Не удалось переключиться в Telegram. Открой окно Telegram и повтори команду.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 2903,
+      "console_message_template": "Открываю Избранное Telegram.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 3041,
+      "console_message_template": "response",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 3045,
+      "console_message_template": "Не получилось переключить трек. Проверь окно Telegram и калибровку.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3096,
+      "console_message_template": "Не получилось начать запись голосового. Открой чат Telegram, проверь калибровку и повтори команду.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3113,
+      "console_message_template": "В data/helper/telegram.json не указана ссылка на группу музыки. Добавь music_group_url и повтори команду.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3198,
+      "console_message_template": "Включаю музыку.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 3202,
+      "console_message_template": "Не получилось включить музыку. Проверь ссылку, калибровку и окно Telegram.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3235,
+      "console_message_template": "Не удалось перепроверить окно перед закрытием: {exc}",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3240,
+      "console_message_template": "Это окно уже исчезло. Повтори команду, если нужно закрыть другое окно.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3267,
+      "console_message_template": "Отправил в окно «{current['title']}» команду {action}.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 3273,
+      "console_message_template": "Не удалось безопасно активировать найденное окно. Закрытие не выполнено.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3284,
+      "console_message_template": "Попросил закрыть окно «{current['title']}». Если есть несохранённые изменения, приложение может спросить о сохранении.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 3290,
+      "console_message_template": "Не получилось отправить запрос на закрытие окна. Попробуй закрыть его вручную.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3298,
+      "console_message_template": "Не удалось получить список окон: {exc}",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3307,
+      "console_message_template": "Не вижу активного окна. Переключись в нужную программу и повтори команду.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3400,
+      "console_message_template": "Нашёл несколько окон и ничего не закрыл. Сразу скажи «выбери один», «выбери два» или «отмена» — слово активации повторять не нужно.",
+      "sound_event": "choose",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "choose",
+        "profile_phrases": {
+          "Jarvis": "Выбери номер варианта.",
+          "Eva": "Выбери тот вариант, который нужен."
+        }
+      }
+    },
+    {
+      "source_line": 3424,
+      "console_message_template": "Скажи, какое окно, файл, папку или приложение закрыть.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3439,
+      "console_message_template": "«{target}» нет в списке разрешённых приложений. Добавь его в data/helper/applications.json, если хочешь управлять им голосом.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3457,
+      "console_message_template": "Скажи, что закрыть.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3560,
+      "console_message_template": "Нашёл {len(PENDING_CHOICES)} вариантов. Сразу скажи «выбери один», «выбери два» и так далее — слово активации повторять не нужно.",
+      "sound_event": "choose",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "choose",
+        "profile_phrases": {
+          "Jarvis": "Выбери номер варианта.",
+          "Eva": "Выбери тот вариант, который нужен."
+        }
+      }
+    },
+    {
+      "source_line": 3866,
+      "console_message_template": "dependency_error",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3877,
+      "console_message_template": "message",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "dynamic_expression",
+        "expression": "message"
+      }
+    },
+    {
+      "source_line": 3883,
+      "console_message_template": "message",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 3897,
+      "console_message_template": "Укажи громкость числом от 0 до 100.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3944,
+      "console_message_template": "message",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 3995,
+      "console_message_template": "За один запрос можно выполнить максимум три команды. Раздели запрос на три действия или меньше.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4024,
+      "console_message_template": "Команда не распознана. Попробуй сказать её ещё раз.",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "message_argument",
+        "template": "Команда не распознана. Попробуй сказать её ещё раз."
+      }
+    },
+    {
+      "source_line": 4037,
+      "console_message_template": "menu",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "dynamic_expression",
+        "expression": "menu"
+      }
+    },
+    {
+      "source_line": 4043,
+      "console_message_template": "Выбор голоса отменён.",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "speech_text_argument",
+        "template": "Выбор голоса отменён."
+      }
+    },
+    {
+      "source_line": 4061,
+      "console_message_template": "Выбран голос {selected_pack}.",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "speech_text_argument",
+        "template": "Голос {selected_pack} выбран."
+      }
+    },
+    {
+      "source_line": 4064,
+      "console_message_template": "prompt",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "dynamic_expression",
+        "expression": "prompt"
+      }
+    },
+    {
+      "source_line": 4094,
+      "console_message_template": "Протокол Валорант запущен.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 4101,
+      "console_message_template": "Сначала запусти «протокол Валорант».",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4107,
+      "console_message_template": "Запускаю Riot Client и VALORANT.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 4119,
+      "console_message_template": "Обычный цветовой профиль восстановлен.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 4154,
+      "console_message_template": "site_message",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 4156,
+      "console_message_template": "Не удалось полностью закрыть сайт. {site_message}",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4165,
+      "console_message_template": "Не удалось открыть сайт. {site_message}",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4178,
+      "console_message_template": "Выключаюсь. До встречи.",
+      "sound_event": "shutdown",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "shutdown",
+        "profile_phrases": {
+          "Jarvis": "Выключаюсь. До встречи.",
+          "Eva": "Отключаюсь."
+        }
+      }
+    },
+    {
+      "source_line": 4197,
+      "console_message_template": "Индекс поиска очищен. Следующий поиск обновит список файлов и папок.",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "message_argument",
+        "template": "Индекс поиска очищен. Следующий поиск обновит список файлов и папок."
+      }
+    },
+    {
+      "source_line": 4207,
+      "console_message_template": "'Хорошо, отменил текущий выбор или этап протокола.' if had_pending else 'Хорошо.'",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "dynamic_expression",
+        "expression": "'Хорошо, отменил текущий выбор или этап протокола.' if had_pending else 'Хорошо.'"
+      }
+    },
+    {
+      "source_line": 4217,
+      "console_message_template": "Не понял напоминание. Скажи, например: «напомни через 20 минут повесить вещи сушиться».",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4233,
+      "console_message_template": "Не удалось разобрать пример. Например: «вычисли 12 умножить на 3» или «вычисли корень из 81».",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4243,
+      "console_message_template": "{expression_label} = {result_text}.",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "message_argument",
+        "template": "{expression_label} = {result_text}."
+      }
+    },
+    {
+      "source_line": 4245,
+      "console_message_template": "На ноль делить нельзя.",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "speech_text_argument",
+        "template": "На ноль делить нельзя."
+      }
+    },
+    {
+      "source_line": 4248,
+      "console_message_template": "detail",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "dynamic_expression",
+        "expression": "detail"
+      }
+    },
+    {
+      "source_line": 4257,
+      "console_message_template": "Сворачиваю все окна.",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 4271,
+      "console_message_template": "Свернул окно «{selected_window['title']}».",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 4273,
+      "console_message_template": "Не удалось свернуть выбранное окно. Возможно, оно уже закрыто.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4275,
+      "console_message_template": "В списке только {len(PENDING_MINIMIZE_CHOICES)} окон. Скажи номер или «отмена».",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4280,
+      "console_message_template": "Жду номер окна. Скажи «первый вариант», «второй вариант» или «отмена».",
+      "sound_event": "choose",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "choose",
+        "profile_phrases": {
+          "Jarvis": "Выбери номер варианта.",
+          "Eva": "Выбери тот вариант, который нужен."
+        }
+      }
+    },
+    {
+      "source_line": 4285,
+      "console_message_template": "Скажи, какое окно свернуть. Например: «сверни окно калькулятор».",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "message_argument",
+        "template": "Скажи, какое окно свернуть. Например: «сверни окно калькулятор»."
+      }
+    },
+    {
+      "source_line": 4315,
+      "console_message_template": "Переключился на уже открытое окно «{selected_window['title']}».",
+      "sound_event": "open",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "open",
+        "profile_phrases": {
+          "Jarvis": "Как пожелаете, сэр.",
+          "Eva": "Конечно! Уже выполняю."
+        }
+      }
+    },
+    {
+      "source_line": 4317,
+      "console_message_template": "Не удалось переключиться на выбранное окно. Возможно, оно уже закрыто.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4322,
+      "console_message_template": "В списке только {len(PENDING_WINDOW_CHOICES)} окон. Скажи номер от 1 до {len(PENDING_WINDOW_CHOICES)} или «отмена».",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4328,
+      "console_message_template": "Я жду номер окна. Скажи «первый вариант», «второй вариант» или «отмена».",
+      "sound_event": "choose",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "choose",
+        "profile_phrases": {
+          "Jarvis": "Выбери номер варианта.",
+          "Eva": "Выбери тот вариант, который нужен."
+        }
+      }
+    },
+    {
+      "source_line": 4334,
+      "console_message_template": "Используй формулировку «закрой текущий документ», «закрой текущий файл» или «закрой текущую вкладку».",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4372,
+      "console_message_template": "В списке только {len(PENDING_CHOICES)} вариантов. Скажи номер от 1 до {len(PENDING_CHOICES)} или «отмена».",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4384,
+      "console_message_template": "Выбери номер из списка: скажи «первый вариант», «второй вариант» и так далее, либо «отмена». ",
+      "sound_event": "choose",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "choose",
+        "profile_phrases": {
+          "Jarvis": "Выбери номер варианта.",
+          "Eva": "Выбери тот вариант, который нужен."
+        }
+      }
+    },
+    {
+      "source_line": 4441,
+      "console_message_template": "Скажи, какое уже открытое окно показать. Например: «открой окно Telegram».",
+      "sound_event": "choose",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "choose",
+        "profile_phrases": {
+          "Jarvis": "Выбери номер варианта.",
+          "Eva": "Выбери тот вариант, который нужен."
+        }
+      }
+    },
+    {
+      "source_line": 4448,
+      "console_message_template": "Не уверен, какое приложение ты назвал. Повтори команду с точным названием.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4464,
+      "console_message_template": "Пока не знаю эту команду. Можно открыть разрешённое приложение, файл или папку.",
+      "sound_event": "error",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "error",
+        "profile_phrases": {
+          "Jarvis": "Не удалось выполнить команду.",
+          "Eva": "Не получилось выполнить команду"
+        }
+      }
+    },
+    {
+      "source_line": 4580,
+      "console_message_template": "Не расслышал команду. Снова жду слово активации.",
+      "sound_event": null,
+      "spoken_line": {
+        "source": "message_argument",
+        "template": "Не расслышал команду. Снова жду слово активации."
+      }
+    },
+    {
+      "source_line": 4647,
+      "console_message_template": "voice_phrase('wake') or 'К вашим услугам, сэр.'",
+      "sound_event": "wake",
+      "spoken_line": {
+        "source": "voice_profile",
+        "key": "wake",
+        "profile_phrases": {
+          "Jarvis": "К вашим услугам, сэр.",
+          "Eva": "Привет-привет"
+        }
+      }
+    }
+  ],
+  "dynamic_responses_note": "F-string templates use braces for runtime values, e.g. «Напоминание. {message}». The source_line points to the corresponding jarvis_response call in main.py.",
+  "number_audio": {
+    "location": "sounds/{voice_pack}/numbers/",
+    "required_file_count_per_profile": 46,
+    "optional_file_count_per_profile": 0,
+    "required_files": [
+      "0.mp3",
+      "1.mp3",
+      "2.mp3",
+      "3.mp3",
+      "4.mp3",
+      "5.mp3",
+      "6.mp3",
+      "7.mp3",
+      "8.mp3",
+      "9.mp3",
+      "10.mp3",
+      "11.mp3",
+      "12.mp3",
+      "13.mp3",
+      "14.mp3",
+      "15.mp3",
+      "16.mp3",
+      "17.mp3",
+      "18.mp3",
+      "19.mp3",
+      "20.mp3",
+      "30.mp3",
+      "40.mp3",
+      "50.mp3",
+      "60.mp3",
+      "70.mp3",
+      "80.mp3",
+      "90.mp3",
+      "100.mp3",
+      "200.mp3",
+      "300.mp3",
+      "400.mp3",
+      "500.mp3",
+      "600.mp3",
+      "700.mp3",
+      "800.mp3",
+      "900.mp3",
+      "1_f.mp3",
+      "2_f.mp3",
+      "1000.mp3",
+      "1000_2_4.mp3",
+      "1000_5_0.mp3",
+      "1000000.mp3",
+      "1000000_2_4.mp3",
+      "1000000_5_0.mp3",
+      "minus.mp3"
+    ],
+    "filename_meanings": {
+      "0.mp3": "ноль",
+      "1_f.mp3": "одна",
+      "2_f.mp3": "две",
+      "1000.mp3": "тысяча",
+      "1000_2_4.mp3": "тысячи",
+      "1000_5_0.mp3": "тысяч",
+      "1000000.mp3": "миллион",
+      "1000000_2_4.mp3": "миллиона",
+      "1000000_5_0.mp3": "миллионов",
+      "minus.mp3": "минус"
+    },
+    "examples": {
+      "1245.mp3_sequence": [
+        "1_f.mp3 (одна)",
+        "1000.mp3 (тысяча)",
+        "200.mp3 (двести)",
+        "40.mp3 (сорок)",
+        "5.mp3 (пять)"
+      ],
+      "2000.mp3_sequence": [
+        "2_f.mp3 (две)",
+        "1000_2_4.mp3 (тысячи)"
+      ],
+      "5000.mp3_sequence": [
+        "5.mp3 (пять)",
+        "1000_5_0.mp3 (тысяч)"
+      ]
+    },
+    "behavior": [
+      "Целые числа от -999 999 999 до 999 999 999 собираются из последовательности коротких аудиофайлов активного профиля.",
+      "Если не хватает хотя бы одного MP3-компонента, весь токен числа произносится локальным Windows TTS, чтобы не проигрывать только часть числа.",
+      "Дробные числа, а также числа вне поддерживаемого диапазона озвучиваются локальным Windows TTS.",
+      "MP3-компоненты повторяются для Jarvis и Eva отдельно: data/helper/sounds/Jarvis/numbers/ и data/helper/sounds/Eva/numbers/."
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+vosk==0.3.45
+sounddevice>=0.5.0
+pyttsx3>=2.99,<3.0
+cryptography>=42.0
+pyautogui>=0.9.54
+pywinauto>=0.6.9

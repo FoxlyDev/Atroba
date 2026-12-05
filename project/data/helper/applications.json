@@ -1,0 +1,16 @@
+{
+  "applications": {
+    "калькулятор": "%WINDIR%\\System32\\calc.exe",
+    "панель управления": "%WINDIR%\\System32\\control.exe",
+    "блокнот": "%WINDIR%\\System32\\notepad.exe",
+    "проводник": "%WINDIR%\\explorer.exe",
+    "майкрософт браузер": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+  },
+  "application_display_names": {
+    "%WINDIR%\\System32\\calc.exe": "Calculator",
+    "%WINDIR%\\System32\\control.exe": "Control Panel",
+    "%WINDIR%\\System32\\notepad.exe": "Notepad",
+    "%WINDIR%\\explorer.exe": "File Explorer",
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe": "Microsoft Edge"
+  }
+}

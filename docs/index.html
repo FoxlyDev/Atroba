@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atroba — голосовой помощник и центр управления для Windows</title>
+<meta name="description" content="Atroba: локальный голосовой помощник, заметки и защита папок, сезонные эффекты на рабочем столе и закладки в одном окне. Бесплатно для Windows 10 и 11.">
+<meta name="theme-color" content="#0b1019">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atroba — голосовой помощник и центр управления для Windows">
+<meta property="og:description" content="Голосовой помощник без интернета, заметки о папках, сезонные эффекты и закладки. Бесплатно для Windows 10 и 11.">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34">Atroba</a>
+    <nav class="main" id="nav" aria-label="Разделы сайта">
+      <a href="#modules">Модули</a>
+      <a href="#helper">Helper</a>
+      <a href="#screens">Скриншоты</a>
+      <a href="#download">Установка</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#news">Что нового</a>
+    </nav>
+    <span class="spacer"></span>
+    <div class="accent-pick" role="group" aria-label="Акцентный цвет сайта" id="accentPick"></div>
+    <a class="btn primary small" href="#download">Скачать</a>
+    <button class="btn small menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <canvas id="orb" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Центр управления для Windows</span>
+      <h1><span>Atroba</span></h1>
+      <p class="tag">Голосовой помощник без интернета, заметки и защита папок, сезонные эффекты на рабочем столе и закладки. Всё в одном окне и на вашем компьютере.</p>
+      <div class="cta">
+        <a class="btn primary" data-link="download" href="#download">Скачать бесплатно</a>
+        <a class="btn" href="#modules">Что внутри</a>
+      </div>
+      <div class="meta">Windows 10 и 11 · версия <span data-field="version">1.0</span> · бесплатно</div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="app-mock">
+        <div class="bar"><i></i><i></i><i></i><b>Atroba · Рабочее пространство</b></div>
+        <div class="grid">
+          <div class="mini"><div class="mk h">H</div><b>Helper</b><small>Голосовой помощник</small></div>
+          <div class="mini"><div class="mk f">F</div><b>Folders</b><small>Заметки и защита папок</small></div>
+          <div class="mini"><div class="mk w">W</div><b>Weather</b><small>Сезонные эффекты</small></div>
+          <div class="mini"><div class="mk p">P</div><b>Pins</b><small>Сохранённые ссылки</small></div>
+        </div>
+      </div>
+      <div class="float-chip chip1">«Джарвис, <b>открой Telegram</b>»</div>
+      <div class="float-chip chip2">Работает <b>локально</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="modules" class="band">
+  <div class="wrap">
+    <span class="eyebrow">Модули</span>
+    <h2>Четыре модуля, один центр</h2>
+    <p class="lead">На главной видно состояние каждого модуля. Ненужные можно выключить или скрыть, а цвет иконок и акцент интерфейса настраиваются под себя.</p>
+    <div class="cards">
+      <article class="card reveal"><div class="mk" style="background:linear-gradient(145deg,#bfe5ff,#7ac7ff)">H</div>
+        <h3>Helper — голосовой помощник</h3>
+        <p>Говорите команды вслух: помощник понимает речь прямо на вашем компьютере и ничего не отправляет в сеть.</p>
+        <ul><li>Открывает приложения, папки и файлы, сворачивает и закрывает окна</li><li>Управляет громкостью, Telegram, напоминаниями и погодой</li><li>Свои протоколы: цепочки действий под одну фразу</li></ul></article>
+      <article class="card reveal"><div class="mk" style="background:linear-gradient(145deg,#b6e8d3,#62a98c)">F</div>
+        <h3>Folders — заметки и защита папок</h3>
+        <p>Описания к каталогам, чтобы не забывать, что где лежит, и защита папок.</p>
+        <ul><li>Заметка о папке всплывает по сочетанию клавиш прямо в Проводнике</li><li>Защита папок и история действий</li><li>Если папку перенесли, заметка не пропадёт: её можно переназначить</li></ul></article>
+      <article class="card reveal"><div class="mk" style="background:linear-gradient(145deg,#c9e4f5,#6ba6ce)">W</div>
+        <h3>Weather — сезоны на рабочем столе</h3>
+        <p>Снег, листопад, лепестки, дождь и пух поверх окон. Клики проходят сквозь эффекты, работать они не мешают.</p>
+        <ul><li>Сезон вручную или по календарю, праздники</li><li>Сила и направление ветра в градусах</li><li>Режимы экономии: ограничение FPS и лёгкий режим</li></ul></article>
+      <article class="card reveal"><div class="mk" style="background:linear-gradient(145deg,#ffd0d0,#ff8f8f)">P</div>
+        <h3>Pins — закладки на потом</h3>
+        <p>Для вкладок, которые нужны раз в полгода: сохраните ссылку, опишите её и найдите, когда понадобится.</p>
+        <ul><li>Группы, иконки, цвета и описания, перетаскивание карточек</li><li>Кнопка «Открыть» запускает ваш браузер по умолчанию</li><li>Пароль на весь список, общий с Folders</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="helper">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Helper</span>
+      <h2>Скажите, что нужно сделать</h2>
+      <p class="lead" style="margin-bottom:22px">Распознавание речи (Vosk) работает на вашем компьютере. Скажите слово активации и команду или удерживайте клавишу для режима «нажал и говори».</p>
+      <div class="pill-row">
+        <span class="pill"><b>«Открой»</b> приложение, папку, файл</span>
+        <span class="pill"><b>«Сверни»</b> окно или все окна</span>
+        <span class="pill"><b>«Громкость»</b> системы и программ</span>
+        <span class="pill"><b>«Напомни»</b> через промежуток времени</span>
+        <span class="pill"><b>«Погода»</b> в вашем городе</span>
+        <span class="pill"><b>«Выключись»</b> завершить работу</span>
+      </div>
+    </div>
+    <div>
+      <p class="quote">Голосовые профили с разными фразами ответа, список всех команд прямо в приложении и свои синонимы к любой команде. Команды и протоколы настраиваются в интерфейсе, править файлы вручную не нужно.</p>
+      <ul class="list" style="margin-top:20px">
+        <li>Telegram: «Избранное», чаты, музыка и голосовые сообщения</li>
+        <li>История и чат состояния: видно, что услышано и что выполнено</li>
+        <li>Автозапуск и значок в трее</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="band">
+  <div class="wrap">
+    <span class="eyebrow">Интерфейс</span>
+    <h2>Как это выглядит</h2>
+    <p class="lead">Тёмное окно, акцентный цвет на ваш вкус и ничего лишнего.</p>
+    <div class="shots" id="shots">
+      <figure><img src="assets/screens/home.png" alt="Главная страница Atroba" loading="lazy"><figcaption>Главная: состояние и быстрый переход к модулям</figcaption></figure>
+      <figure><img src="assets/screens/helper.png" alt="Модуль Helper" loading="lazy"><figcaption>Helper: орб, команды и протоколы</figcaption></figure>
+      <figure><img src="assets/screens/weather.png" alt="Модуль Weather" loading="lazy"><figcaption>Weather: сезоны, ветер и праздники</figcaption></figure>
+      <figure><img src="assets/screens/pins.png" alt="Модуль Pins" loading="lazy"><figcaption>Pins: группы закладок</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <span class="eyebrow">Установка</span>
+    <h2>Как установить</h2>
+    <p class="lead">Python и другие программы не нужны: всё необходимое, включая модель распознавания речи, уже внутри установщика.</p>
+    <ol class="steps" style="padding:0">
+      <li><div><b>Скачайте установщик и запустите его.</b><br><span style="color:var(--muted)">Если Windows пишет «Система Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае» (см. вопросы ниже).</span></div></li>
+      <li><div><b>Выберите папку установки.</b><br><span style="color:var(--muted)">Лучше путь из латинских букв и цифр, например <code>D:\Programs\Atroba</code>. Atroba хранит настройки рядом с программой, поэтому Program Files не подходит.</span></div></li>
+      <li><div><b>Запустите Atroba и пройдите короткую первую настройку.</b><br><span style="color:var(--muted)">Выберите микрофон, город для погоды и нужные модули. Удалить программу можно в «Параметры → Приложения» или прямо из Atroba, из раздела «Удаление».</span></div></li>
+    </ol>
+    <div class="dl-box">
+      <div class="info"><b style="font-size:18px">Atroba <span data-field="version">1.0</span> для Windows 10 и 11</b><br><small>64-битная версия · бесплатно</small></div>
+      <a class="btn primary" data-link="download" href="#">Скачать установщик</a>
+      <a class="btn" data-link="releases" href="#">Все версии</a>
+      <a class="btn" data-link="source" href="#">Исходный код</a>
+    </div>
+
+    <h2 style="margin-top:64px;font-size:28px">Системные требования</h2>
+    <div class="reqs" style="margin-top:20px">
+      <div class="req"><h3>Минимальные</h3><dl>
+        <dt>Система</dt><dd>Windows 10 (64-бит)</dd>
+        <dt>Процессор</dt><dd>2 ядра, 64-бит</dd>
+        <dt>Память</dt><dd>4 ГБ</dd>
+        <dt>Место</dt><dd>около 1 ГБ</dd>
+        <dt>Компонент</dt><dd>Microsoft Edge WebView2 (в Windows 11 есть сразу, в Windows 10 обычно тоже)</dd></dl></div>
+      <div class="req"><h3>Рекомендуемые</h3><dl>
+        <dt>Система</dt><dd>Windows 11 или Windows 10 22H2</dd>
+        <dt>Процессор</dt><dd>4 ядра</dd>
+        <dt>Память</dt><dd>8 ГБ</dd>
+        <dt>Для голоса</dt><dd>микрофон и колонки или наушники</dd>
+        <dt>Интернет</dt><dd>нужен только для погоды в Weather и открытия ваших ссылок</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap">
+    <span class="eyebrow">Вопросы</span>
+    <h2>Частые вопросы</h2>
+    <p class="lead">Нашли ошибку или есть идея? Напишите в <a data-link="issues" href="#" style="color:var(--accent)">Issues на GitHub</a><span data-show="telegram"> или в <a data-link="telegram" href="#" style="color:var(--accent)">Telegram</a></span>.</p>
+    <div style="max-width:820px">
+      <details><summary>Windows пишет «Система Windows защитила ваш компьютер»</summary><p>У установщика нет платной цифровой подписи, поэтому SmartScreen его не узнаёт. Нажмите «Подробнее», затем «Выполнить в любом случае». Исходный код открыт, его можно прочитать и запустить из исходников (инструкция в README репозитория).</p></details>
+      <details><summary>Антивирус ругается на файл</summary><p>Atroba собрана с помощью PyInstaller, и некоторые антивирусы подозрительно относятся к таким программам, особенно если они слушают микрофон и управляют окнами. Добавьте папку установки в исключения.</p></details>
+      <details><summary>Helper пишет «Не удалось загрузить модель Vosk»</summary><p>Распознавание речи не умеет работать из папок с русскими буквами в пути. Atroba обходит это автоматически, но надёжнее устанавливать программу в путь из латиницы, например <code>D:\Programs\Atroba</code>.</p></details>
+      <details><summary>Куда сохраняются мои настройки?</summary><p>В папку <code>data</code> внутри папки установки и в <code>%LOCALAPPDATA%\Atroba</code>. При удалении программы Atroba спросит, оставить ли настройки и данные.</p></details>
+      <details><summary>Что за пароль в Pins и Folders?</summary><p>Один общий пароль: если он уже создан в Folders, в Pins он подхватится сам, если нет, его можно создать в Pins. Закладки при включённом пароле шифруются на диске. Забытый пароль восстановить нельзя, но закладки можно сбросить.</p></details>
+      <details><summary>Не слышит или не понимает команды</summary><p>Проверьте микрофон в настройках Atroba (раздел Helper) и скажите слово активации чётко и отдельно от команды. Список всех команд есть в разделе «Команды» внутри Helper.</p></details>
+      <details><summary>Как полностью удалить Atroba?</summary><p>«Параметры → Приложения → Atroba → Удалить» или раздел «Удаление» в самой программе. В обоих случаях можно выбрать, удалять ли настройки и данные.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <span class="eyebrow">Что нового</span>
+    <h2>История версий</h2>
+    <div class="release reveal"><h3>1.0 — первый публичный релиз</h3>
+      <p>Четыре модуля: Helper, Folders, Weather и Pins. Установщик со встроенным Python и моделью распознавания речи, выбор папки установки, удаление из самой программы.</p>
+      <p>В Weather настраиваются сила и направление ветра. В Folders заметка о папке открывается по сочетанию клавиш в Проводнике. Helper выключается голосом: «Джарвис, выключись».</p></div>
+  </div>
+</section>
+
+<section class="band" id="support" data-show="donate">
+  <div class="wrap">
+    <span class="eyebrow">Поддержать</span>
+    <h2>Atroba бесплатна</h2>
+    <p class="lead">Если программа вам пригодилась, можно поддержать автора. Спасибо!</p>
+    <a class="btn primary" data-link="donate" href="#">Поддержать автора</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="30" height="30">Atroba</a>
+    <nav aria-label="Ссылки">
+      <a data-link="source" href="#">GitHub</a>
+      <a data-link="telegram" data-show="telegram" href="#">Telegram</a>
+      <a data-link="discord" data-show="discord" href="#">Discord</a>
+      <a href="privacy.html">Конфиденциальность</a>
+    </nav>
+    <div class="credits">Распознавание речи — <a href="https://alphacephei.com/vosk/" rel="noopener">Vosk</a> (Apache-2.0). Данные о погоде — <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>. <!-- Добавьте сюда благодарности авторам использованных материалов. --></div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "storage": "split-json",
+  "files": {
+    "modules.json": "modules.json",
+    "appearance.json": "appearance.json",
+    "voice.json": "voice.json",
+    "extra.json": "extra.json"
+  }
+}

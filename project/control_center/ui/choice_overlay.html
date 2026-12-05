@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helper — найденные варианты</title>
+<style>
+:root{color-scheme:dark;font-family:Segoe UI,Arial,sans-serif;background:#111b2a;color:#eaf2ff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+body{padding:10px}
+.panel{height:100%;display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid rgba(115,174,225,.55);border-radius:16px;background:linear-gradient(145deg,#17263a,#0e1725);box-shadow:0 12px 38px rgba(0,0,0,.42)}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex:none}
+.title{font-size:13px;font-weight:700;line-height:1.35}
+.hint{font-size:10px;color:#91aac6;margin-top:3px}
+.close{width:26px;height:26px;border:1px solid #344962;border-radius:8px;background:#1a2a3e;color:#b9c9dc;cursor:pointer;font-size:17px;line-height:1}
+.items{display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0;padding-right:2px}
+.item{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:8px 10px;text-align:left;border:1px solid #2e435e;border-radius:10px;background:#142236;color:#eaf2ff;cursor:pointer}
+.item:hover,.item:focus-visible{outline:none;border-color:#78c7ff;background:#1b3048}
+.num{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:8px;background:#294766;color:#a8ddff;font-weight:700;font-size:12px}
+.copy{min-width:0;flex:1}
+.name{display:block;font-size:11px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.detail{display:block;margin-top:2px;font-size:9px;color:#92a8c1;line-height:1.25;overflow-wrap:anywhere}
+.footer{flex:none;padding-top:5px;border-top:1px solid rgba(79,106,138,.35);font-size:9px;color:#8da5bf}
+.empty{font-size:11px;color:#9eb2c9;padding:18px 4px;text-align:center}
+    .items::-webkit-scrollbar{width:10px}
+    .items::-webkit-scrollbar-track{background:#141e2d;border-radius:999px}
+    .items::-webkit-scrollbar-thumb{background:var(--accent,#7ac7ff);border:3px solid transparent;background-clip:padding-box;border-radius:999px;min-height:30px}
+  </style>
+</head>
+<body>
+<div class="panel">
+  <div class="head">
+    <div><div class="title" id="title">Найдено несколько вариантов</div><div class="hint">Нажми на нужную папку или произнеси её номер.</div></div>
+    <button class="close" id="close" title="Скрыть">×</button>
+  </div>
+  <div class="items" id="items"><div class="empty">Загружаю список вариантов…</div></div>
+  <div class="footer">Окно не забирает фокус у активного приложения</div>
+</div>
+<script>
+'use strict';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.setChoices=function(payload){
+  const items=Array.isArray(payload?.items)?payload.items:[];
+  document.getElementById('title').textContent=payload?.title||`Найдено ${items.length} вариантов`;
+  const host=document.getElementById('items');
+  if(!items.length){host.innerHTML='<div class="empty">Список вариантов пуст.</div>';return;}
+  host.innerHTML=items.map((item,i)=>`<button class="item" type="button" data-index="${i+1}"><span class="num">${i+1}</span><span class="copy"><span class="name">${esc(item.title||`Вариант ${i+1}`)}</span><span class="detail">${esc(item.detail||'')}</span></span></button>`).join('');
+  host.querySelectorAll('[data-index]').forEach(button=>button.addEventListener('click',async()=>{
+    const index=Number(button.dataset.index);
+    try{const result=await window.pywebview.api.choose(index);if(!result?.ok)document.getElementById('title').textContent=result?.error||'Не удалось выбрать вариант';}
+    catch(error){document.getElementById('title').textContent=String(error);}
+  }));
+};
+document.getElementById('close').addEventListener('click',()=>window.pywebview.api.dismiss());
+// Signal readiness from the page itself. This avoids missing pywebview's loaded
+// event when a local HTML file is served from cache and finishes loading quickly.
+let readyReported=false;
+let readyAttempts=0;
+function reportBridgeReady(){
+  if(readyReported)return;
+  const api=window.pywebview?.api;
+  if(api&&typeof api.ready==='function'){
+    readyReported=true;
+    Promise.resolve(api.ready()).catch(error=>{
+      document.getElementById('title').textContent='Ошибка подключения окна выбора';
+      document.getElementById('items').innerHTML='<div class="empty">'+esc(error?.message||error)+'</div>';
+    });
+    return;
+  }
+  readyAttempts++;
+  if(readyAttempts<200)setTimeout(reportBridgeReady,50);
+  else document.getElementById('title').textContent='Не удалось подключить окно выбора';
+}
+window.addEventListener('pywebviewready',reportBridgeReady,{once:true});
+reportBridgeReady();
+</script>
+</body>
+</html>

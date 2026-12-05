@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "storage": "split-json",
+  "files": {
+    "settings.json": "settings.json",
+    "voices.json": "voices.json",
+    "search.json": "search.json",
+    "applications.json": "applications.json",
+    "protocols.json": "protocols.json",
+    "telegram.json": "telegram.json",
+    "weather.json": "weather.json",
+    "extra.json": "extra.json"
+  }
+}

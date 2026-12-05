@@ -1,0 +1,27 @@
+# сборка
+installer/build.local.json
+installer/privacy_markers.txt
+installer/build/
+installer/output/
+__pycache__/
+*.pyc
+.venv/
+*.bak
+*.orig
+
+# тяжёлое и чужое: модель Vosk и звуки скачиваются/кладутся отдельно
+project/data/helper/models/**
+!project/data/helper/models/
+!project/data/helper/models/*/
+!project/data/helper/models/*/README
+project/data/helper/sounds/**
+!project/data/helper/sounds/
+!project/data/helper/sounds/README.txt
+
+# личные данные, которые появляются, если запускать Atroba прямо из этой папки
+project/data/folders/code_words.json
+project/data/helper/command_stats.json
+project/data/helper/.helper_runtime_control.json
+project/data/control_center/backups/
+*.lock
+startup.log

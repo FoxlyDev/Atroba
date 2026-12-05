@@ -1,0 +1,8 @@
+{
+  "telegram_contacts": {},
+  "telegram_open_timeout_seconds": 12,
+  "music_group_url": "",
+  "music_open_timeout_seconds": 12,
+  "music_group_wait_seconds": 6,
+  "music_group_navigation_wait_seconds": 2
+}

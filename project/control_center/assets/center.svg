@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="centerGradient" x1="0" y1="250" x2="0" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#31D5B8"/>
+      <stop offset="0.52" stop-color="#25A9E8"/>
+      <stop offset="1" stop-color="#3265F3"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1024" height="1024" rx="255" ry="255" fill="#15192F"/>
+  <!-- The A: two legs meeting at a flat apex plus a crossbar. -->
+  <g fill="url(#centerGradient)">
+    <polygon points="462,250 562,250 382,780 262,780"/>
+    <polygon points="462,250 562,250 762,780 642,780"/>
+    <polygon points="345,560 679,560 713,650 311,650"/>
+  </g>
+</svg>

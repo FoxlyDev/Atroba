@@ -1,0 +1,31 @@
+{
+  "xampp_window_wait_seconds": 18,
+  "xampp_service_start_timeout_seconds": 15,
+  "xampp_service_stop_timeout_seconds": 20,
+  "xampp_site_open_wait_seconds": 2,
+  "button_calibrations": {},
+  "custom_protocols": [],
+  "generic_protocol_migration": 1,
+  "protocols_enabled": {},
+  "browser_profiles": [
+    {
+      "id": "browser_edge",
+      "name": "Edge",
+      "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    }
+  ],
+  "custom_sites": [
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "https://www.youtube.com/",
+      "aliases": [
+        "ютуб",
+        "ютуба",
+        "ютюб",
+        "ютьюб",
+        "youtube com"
+      ]
+    }
+  ]
+}

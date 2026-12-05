@@ -1,0 +1,14 @@
+{
+  "enabled_modules": {
+    "folders": true,
+    "podokonnik": true,
+    "helper": true,
+    "pins": true
+  },
+  "visible_modules": {
+    "folders": true,
+    "podokonnik": true,
+    "helper": true,
+    "pins": true
+  }
+}

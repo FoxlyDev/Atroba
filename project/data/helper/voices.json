@@ -1,0 +1,72 @@
+{
+  "voice_pack": "Jarvis",
+  "voice_profiles": {
+    "Jarvis": {
+      "wake_words": [
+        "джарвис",
+        "жарвис",
+        "джарвес"
+      ],
+      "phrases": {
+        "wake": "К вашим услугам, сэр.",
+        "open": "Как пожелаете, сэр.",
+        "shutdown": "Выключаюсь. До встречи.",
+        "opened_file": "Открыл файл.",
+        "error": "Не удалось выполнить команду.",
+        "choose": "Выбери номер варианта."
+      },
+      "sounds": {
+        "reminder_set": "reminder_set.mp3",
+        "reminder_due": "reminder_due.mp3",
+        "open_failed": "open_failed.mp3",
+        "opened_folder": "opened_folder.mp3",
+        "found_variants": "found_variants.mp3",
+        "close_failed": "close_failed.mp3",
+        "cancelled": "cancelled.mp3",
+        "mic_volume_query": "mic_volume_query.mp3",
+        "master_volume_query": "master_volume_query.mp3",
+        "division_by_zero": "division_by_zero.mp3",
+        "minimize_target": "minimize_target.mp3",
+        "found_site_tabs": "found_site_tabs.mp3",
+        "search_index_cleared": "search_index_cleared.mp3",
+        "folder_select": "folder_select.mp3",
+        "folder_codeword_prompt": "folder_codeword_prompt.mp3",
+        "folder_encrypt_start": "folder_encrypt_start.mp3",
+        "folder_decrypt_start": "folder_decrypt_start.mp3"
+      }
+    },
+    "Eva": {
+      "wake_words": [
+        "ева"
+      ],
+      "phrases": {
+        "wake": "Привет-привет",
+        "open": "Конечно! Уже выполняю.",
+        "shutdown": "Отключаюсь.",
+        "opened_file": "Открыла тебе файл",
+        "error": "Не получилось выполнить команду",
+        "choose": "Выбери тот вариант, который нужен."
+      },
+      "sounds": {
+        "reminder_set": "reminder_set.mp3",
+        "reminder_due": "reminder_due.mp3",
+        "open_failed": "open_failed.mp3",
+        "close_failed": "close_failed.mp3",
+        "opened_folder": "opened_folder.mp3",
+        "found_variants": "found_variants.mp3",
+        "cancelled": "cancelled.mp3",
+        "mic_volume_query": "mic_volume_query.mp3",
+        "master_volume_query": "master_volume_query.mp3",
+        "division_by_zero": "division_by_zero.mp3",
+        "minimize_target": "minimize_target.mp3",
+        "found_site_tabs": "found_site_tabs.mp3",
+        "search_index_cleared": "search_index_cleared.mp3",
+        "folder_select": "folder_select.mp3",
+        "folder_codeword_prompt": "folder_codeword_prompt.mp3",
+        "folder_decrypt_start": "folder_decrypt_start.mp3",
+        "folder_encrypt_start": "folder_encrypt_start.mp3"
+      }
+    }
+  },
+  "deleted_voice_profiles": []
+}

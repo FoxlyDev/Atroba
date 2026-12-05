@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+      "name": "Документы",
+      "path": "%USERPROFILE%\\Documents",
+      "aliases": [
+        "документах",
+        "документы"
+      ]
+    },
+    {
+      "name": "Рабочий стол",
+      "path": "%USERPROFILE%\\Desktop",
+      "aliases": [
+        "рабочем столе",
+        "рабочий стол"
+      ]
+    }
+  ]
+}

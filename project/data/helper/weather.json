@@ -1,0 +1,7 @@
+{
+  "weather": {
+    "city": "",
+    "timezone": "auto",
+    "timeout_seconds": 8
+  }
+}
