@@ -81,7 +81,7 @@ LEGACY_APP_DATA_DIR = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "
 AUTOSTART_VALUE_NAME = "Atroba"
 LEGACY_AUTOSTART_VALUE_NAME = "ControlCenter"
 
-APP_VERSION = "1.0"
+APP_VERSION = "1.1"
 APP_CHANNEL = "Релиз"
 # The only external addresses the UI may open in the default browser.
 ABOUT_ALLOWED_LINKS = frozenset({
@@ -89,7 +89,8 @@ ABOUT_ALLOWED_LINKS = frozenset({
     "https://discord.gg/bDAnuB8nDq",
     "https://luxify-assistant.com",
     "https://aleksandrkrasnikov97-dot.github.io/podokonnik",
-    "https://github.com/foxlydev/Atroba",
+    "https://github.com/FoxlyDev",
+    "https://foxlydev.github.io/Atroba/",
 })
 
 
@@ -603,6 +604,58 @@ def _spawn_outside_job(command_line: str, cwd: str) -> bool:
         return done.returncode == 0
     except Exception:
         return False
+
+
+TELEGRAM_APP_ALIASES = {"telegram", "telegram desktop", "телеграм", "телеграмм", "телега"}
+
+
+def _telegram_candidate_paths() -> list[Path]:
+    """Usual install locations of Telegram Desktop (checked, not guessed: only existing files are returned)."""
+    bases = [os.environ.get("APPDATA"), os.environ.get("LOCALAPPDATA"), os.environ.get("ProgramFiles"),
+             os.environ.get("ProgramFiles(x86)"), os.environ.get("ProgramW6432")]
+    found: list[Path] = []
+    for base in bases:
+        if not base:
+            continue
+        for sub in ("Telegram Desktop", "Programs\\Telegram Desktop"):
+            candidate = Path(base) / sub / "Telegram.exe"
+            try:
+                if candidate.is_file() and candidate not in found:
+                    found.append(candidate)
+            except OSError:
+                pass
+    return found
+
+
+def _telegram_bound_entries(config: dict[str, Any]) -> list[tuple[str, str]]:
+    apps = config.get("applications", {})
+    result: list[tuple[str, str]] = []
+    if isinstance(apps, dict):
+        for alias, raw_path in apps.items():
+            key = str(alias).strip().casefold().replace("ё", "е")
+            if key in TELEGRAM_APP_ALIASES and isinstance(raw_path, str) and raw_path.strip() and not raw_path.strip().startswith("app:"):
+                result.append((str(alias), raw_path.strip()))
+    return result
+
+
+def _telegram_client_info(config: dict[str, Any]) -> dict[str, Any]:
+    path_text, exists = "", False
+    for _alias, raw in _telegram_bound_entries(config):
+        try:
+            target = Path(os.path.expandvars(os.path.expanduser(raw)))
+            ok = target.is_file() and target.suffix.casefold() in {".exe", ".lnk"}
+        except OSError:
+            ok = False
+        if not path_text or ok:
+            path_text, exists = raw, ok
+        if ok:
+            break
+    return {
+        "bound": bool(path_text and exists),
+        "path": path_text,
+        "missing": bool(path_text and not exists),
+        "candidates": [str(x) for x in _telegram_candidate_paths()],
+    }
 
 
 def _is_helper_root(path: Path) -> bool:
@@ -3027,6 +3080,7 @@ class HelperPanelApi:
                 "active_protocol_count": active_protocol_count,
                 "commands": commands, "command_actions": command_actions, "features": features, "protocols": protocols,
                 "applications": applications, "telegram_contacts": telegram_contacts,
+                "telegram_client": _telegram_client_info(config),
                 "telegram_settings": {
                     "open_timeout_seconds": telegram_open_timeout,
                     "music_group_url": music_group_url,
@@ -3555,6 +3609,76 @@ class HelperPanelApi:
             running = self.process is not None and self.process.poll() is None
             self._add_event("system", text=f"Сохранены Telegram-ярлыки чатов: {len(cleaned)}.")
             return {"ok": True, "count": len(cleaned), "restart_required": running}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def browse_telegram_executable(self) -> dict[str, Any]:
+        """Choose Telegram.exe (the desktop client) to link it with Helper."""
+        try:
+            result = webview.windows[0].create_file_dialog(
+                webview.OPEN_DIALOG, allow_multiple=False,
+                file_types=("Telegram (Telegram.exe)", "Программы (*.exe)", "Все файлы (*.*)"),
+            )
+            if not result:
+                return {"ok": False, "cancelled": True}
+            return {"ok": True, "path": str(Path(result[0]).resolve())}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def save_telegram_executable(self, path: str = "") -> dict[str, Any]:
+        """Link Telegram Desktop: store it as the application «telegram», which Helper's Telegram commands use."""
+        try:
+            root = self._require_project()
+            config_path = _helper_config_path(root)
+            config = _safe_read_json(config_path, None)
+            if not isinstance(config, dict):
+                return {"ok": False, "error": "Не удалось прочитать настройки Helper из папки data\\helper."}
+            raw = str(path or "").strip().strip('"')
+            if not raw:
+                return {"ok": False, "error": "Выбери файл Telegram.exe."}
+            resolved = Path(os.path.expandvars(os.path.expanduser(raw))).resolve()
+            if not resolved.is_file() or resolved.suffix.casefold() != ".exe":
+                return {"ok": False, "error": "Нужен существующий файл Telegram.exe."}
+            if resolved.name.casefold() != "telegram.exe":
+                return {"ok": False, "error": "Выбранный файл называется не Telegram.exe. Укажи приложение Telegram Desktop."}
+            apps = config.get("applications")
+            if not isinstance(apps, dict):
+                apps = {}
+            for alias, _raw in _telegram_bound_entries(config):
+                apps.pop(alias, None)
+            apps["telegram"] = str(resolved)
+            apps["телеграм"] = str(resolved)
+            config["applications"] = apps
+            names = config.get("application_display_names")
+            if not isinstance(names, dict):
+                names = {}
+            names[str(resolved)] = "Telegram"
+            config["application_display_names"] = names
+            _atomic_json_write(config_path, config)
+            running = self.process is not None and self.process.poll() is None
+            self._add_event("system", text=f"Telegram привязан к Helper: {resolved}")
+            return {"ok": True, "path": str(resolved), "restart_required": running}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def clear_telegram_executable(self) -> dict[str, Any]:
+        """Unlink Telegram Desktop (only the «telegram» application entries are removed)."""
+        try:
+            root = self._require_project()
+            config_path = _helper_config_path(root)
+            config = _safe_read_json(config_path, None)
+            if not isinstance(config, dict):
+                return {"ok": False, "error": "Не удалось прочитать настройки Helper из папки data\\helper."}
+            apps = config.get("applications")
+            removed = 0
+            if isinstance(apps, dict):
+                for alias, _raw in _telegram_bound_entries(config):
+                    apps.pop(alias, None)
+                    removed += 1
+            _atomic_json_write(config_path, config)
+            running = self.process is not None and self.process.poll() is None
+            self._add_event("system", text="Привязка Telegram к Helper снята.")
+            return {"ok": True, "removed": removed, "restart_required": running}
         except Exception as exc:
             return {"ok": False, "error": str(exc)}
 

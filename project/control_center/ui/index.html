@@ -1395,7 +1395,7 @@ body.folder-operation-running *{cursor:progress!important;}
             <div class="about-tagline">Control Center</div>
             <p>Единое рабочее пространство, в котором собраны голосовой помощник, защита и описание папок и сезонные эффекты рабочего стола. Каждый модуль можно включить, скрыть или открыть в один клик.</p>
             <div class="about-badges">
-              <span class="about-badge">Версия <span id="aboutVersion">1.0</span></span>
+              <span class="about-badge">Версия <span id="aboutVersion">1.1</span></span>
               <span class="about-badge release"><i></i><span id="aboutChannel">Релиз</span></span>
               <span class="about-badge">Helper</span><span class="about-badge">Folders</span><span class="about-badge">Weather</span>
             </div>
@@ -1423,9 +1423,14 @@ body.folder-operation-running *{cursor:progress!important;}
                 <span class="about-link-copy"><b>Discord-сервер</b><small>discord.gg/bDAnuB8nDq · общение и поддержка</small></span>
                 <span class="about-link-go">↗</span>
               </button>
-              <button class="about-link" type="button" data-external="https://github.com/foxlydev/Atroba">
+              <button class="about-link" type="button" data-external="https://github.com/FoxlyDev">
                 <span class="about-link-icon github"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
-                <span class="about-link-copy"><b>GitHub</b><small>github.com/foxlydev/Atroba · исходный код и релизы</small></span>
+                <span class="about-link-copy"><b>GitHub</b><small>github.com/FoxlyDev · исходный код и релизы</small></span>
+                <span class="about-link-go">↗</span>
+              </button>
+              <button class="about-link" type="button" data-external="https://foxlydev.github.io/Atroba/">
+                <span class="about-link-icon site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                <span class="about-link-copy"><b>Сайт Atroba</b><small>foxlydev.github.io/Atroba · скачивание и новости</small></span>
                 <span class="about-link-go">↗</span>
               </button>
             </div>
@@ -1450,7 +1455,7 @@ body.folder-operation-running *{cursor:progress!important;}
           </div>
         </div>
 
-        <div class="about-foot"><span>© 2026 FoxlyDev · Atroba <span id="aboutVersionFoot">1.0</span></span></div>
+        <div class="about-foot"><span>© 2026 FoxlyDev · Atroba <span id="aboutVersionFoot">1.1</span></span></div>
       </section>
 
       <section class="page" id="page-uninstall">
@@ -1703,7 +1708,12 @@ body.folder-operation-running *{cursor:progress!important;}
       <section class="page" id="page-telegram">
         <div class="page-head"><div><div class="eyebrow">Настройка Telegram Desktop</div><h1>Telegram</h1><p class="lead">Управляй контактами для голосового открытия чатов, настрой музыкальную группу и параметры перехода к ней.</p></div></div>
         <div class="notice telegram-page-notice">Для открытия чатов используются публичные username Telegram. Atroba не читает и не отправляет сообщения.</div>
-        <div class="manager-tabs" role="tablist" aria-label="Разделы Telegram">
+        <div class="card telegram-client-card" id="telegramClientCard">
+<div class="card-head"><div><h2>Приложение Telegram</h2><div class="tiny" id="telegramClientHint">Проверяю…</div></div><span class="tg-badge warn" id="telegramClientBadge">…</span></div>
+<div class="card-body"><div class="telegram-client-path" id="telegramClientPath">—</div>
+<div class="telegram-client-actions"><button class="btn primary" id="telegramClientDetect" type="button" hidden>Использовать найденный Telegram</button><button class="btn" id="telegramClientBrowse" type="button">Выбрать Telegram.exe…</button><button class="btn" id="telegramClientClear" type="button" hidden>Отвязать</button></div></div>
+</div>
+<div class="manager-tabs" role="tablist" aria-label="Разделы Telegram">
           <button class="manager-tab active" type="button" data-telegram-tab="chats">Чаты</button>
           <button class="manager-tab" type="button" data-telegram-tab="music">Музыка</button>
         </div>
@@ -2806,6 +2816,7 @@ function renderCommands(){
    else body+=`<section class="command-family${familyOpen?'':' collapsed'}" data-command-family="${esc(familyKey)}"><button class="command-family-head" type="button" data-command-family-toggle="${esc(familyKey)}" aria-expanded="${familyOpen}"><span class="chev">▾</span><span>${esc(family.title)}</span><span class="command-family-count">${filtered.length}</span></button><div class="command-family-zone">${cards}</div></section>`;
   }
   if(!groupCount)continue;
+  if(group.id==='telegram'&&state.telegram_client&&!state.telegram_client.bound)body=`<div class=\"notice command-warning\"><span><b>Приложение Telegram не привязано.</b> Команды избранного, голосовых сообщений и музыки не будут работать, пока не указан файл Telegram.exe. Открытие чатов по ссылкам работает и без этого.</span><button class=\"btn small\" type=\"button\" onclick=\"setPage('telegram')\">Привязать</button></div>`+body;
   const categoryKey=`category:${group.id}`,categoryOpen=!expandedCommandIds.has(`closed:${categoryKey}`);
   html+=`<section class="protocol-group command-category${categoryOpen?'':' collapsed'}" data-command-category="${group.id}"><div class="protocol-group-head"><button class="protocol-group-toggle" type="button" data-command-category-toggle="${group.id}" aria-expanded="${categoryOpen}"><span class="chev">▾</span><span class="protocol-group-icon">${esc(group.icon)}</span><span>${esc(group.title)}</span><span class="protocol-group-count">${groupCount}</span></button></div><div class="protocol-group-zone">${body}</div></section>`;
  }
@@ -3122,7 +3133,7 @@ $('#saveBrowserSettings')?.addEventListener('click',saveBrowserSettingsNow);
 function openTelegramContacts(){telegramDraft=(state?.telegram_contacts||[]).map(x=>({...x,aliases:[...(x.aliases||[])]}));renderTelegramContacts();$('#telegramContactsModal').classList.add('show');}
 function renderTelegramContacts(){const list=$('#telegramContactsList');if(!telegramDraft.length){list.innerHTML='<div class="empty">Контакты ещё не настроены.</div>';return;}list.innerHTML=telegramDraft.map((c,i)=>`<div class="telegram-contact-row" data-contact-row="${i}"><div class="protocol-field"><label>Название / основное обращение</label><input data-contact-name="${i}" value="${esc(c.name||'')}"></div><div class="protocol-field"><label>Публичный username</label><input data-contact-username="${i}" value="${esc(c.username||'')}" placeholder="username"></div><div class="protocol-field"><label>Дополнительные обращения</label><input data-contact-aliases="${i}" value="${esc((c.aliases||[]).join(', '))}" placeholder="другу, ..."></div><button class="icon-btn contact-remove" title="Удалить контакт" data-remove-contact="${i}">×</button></div>`).join('');list.querySelectorAll('[data-remove-contact]').forEach(b=>b.onclick=()=>{telegramDraft.splice(+b.dataset.removeContact,1);renderTelegramContacts();});}
 function setTelegramTab(name){activeTelegramTab=name==='music'?'music':'chats';$('#telegramChatsPanel')?.classList.toggle('active',activeTelegramTab==='chats');$('#telegramMusicPanel')?.classList.toggle('active',activeTelegramTab==='music');document.querySelectorAll('[data-telegram-tab]').forEach(b=>b.classList.toggle('active',b.dataset.telegramTab===activeTelegramTab));}
-function renderTelegramManager(){if(!state?.ok)return;const settings=state.telegram_settings||{};if(document.activeElement!==$('#telegramOpenTimeout'))$('#telegramOpenTimeout').value=String(settings.open_timeout_seconds??12);if(document.activeElement!==$('#musicGroupUrl'))$('#musicGroupUrl').value=settings.music_group_url||'';if(document.activeElement!==$('#musicNavigationWait'))$('#musicNavigationWait').value=String(settings.music_navigation_wait_seconds??4);const contacts=state.telegram_contacts||[];$('#telegramContactsOverview').innerHTML=!contacts.length?'<div class="empty">Список чатов пуст. Нажми «Изменить список», чтобы добавить первый контакт или группу.</div>':contacts.map(c=>`<div class="telegram-contact-overview-row"><div class="telegram-contact-avatar">${esc((c.name||'?').slice(0,1).toUpperCase())}</div><div class="telegram-contact-overview-copy"><b>${esc(c.name)}</b><small>@${esc(c.username||'')}</small><div class="tiny">Голосовые обращения: ${esc([c.name,...(c.aliases||[])].join(' · '))}</div></div></div>`).join('');const calibration=state.music_calibration||{};$('#musicCalibrationBadge').textContent=`${Number(calibration.ready_count||0)} / ${Number(calibration.total_count||5)}`;$('#musicCalibrationList').innerHTML=(calibration.points||[]).map(p=>`<div class="calibration-row"><span class="pill ${p.ready?'success':'warn'}">${p.ready?'Готово':'Нет'}</span><div class="calibration-copy"><b>${esc(p.label)}</b><small>${p.ready?'Координаты записаны':'Требуется калибровка'}</small></div></div>`).join('')||'<div class="empty">Файл калибровки не найден.</div>';}
+function renderTelegramManager(){if(!state?.ok)return;renderTelegramClient();const settings=state.telegram_settings||{};if(document.activeElement!==$('#telegramOpenTimeout'))$('#telegramOpenTimeout').value=String(settings.open_timeout_seconds??12);if(document.activeElement!==$('#musicGroupUrl'))$('#musicGroupUrl').value=settings.music_group_url||'';if(document.activeElement!==$('#musicNavigationWait'))$('#musicNavigationWait').value=String(settings.music_navigation_wait_seconds??4);const contacts=state.telegram_contacts||[];$('#telegramContactsOverview').innerHTML=!contacts.length?'<div class="empty">Список чатов пуст. Нажми «Изменить список», чтобы добавить первый контакт или группу.</div>':contacts.map(c=>`<div class="telegram-contact-overview-row"><div class="telegram-contact-avatar">${esc((c.name||'?').slice(0,1).toUpperCase())}</div><div class="telegram-contact-overview-copy"><b>${esc(c.name)}</b><small>@${esc(c.username||'')}</small><div class="tiny">Голосовые обращения: ${esc([c.name,...(c.aliases||[])].join(' · '))}</div></div></div>`).join('');const calibration=state.music_calibration||{};$('#musicCalibrationBadge').textContent=`${Number(calibration.ready_count||0)} / ${Number(calibration.total_count||5)}`;$('#musicCalibrationList').innerHTML=(calibration.points||[]).map(p=>`<div class="calibration-row"><span class="pill ${p.ready?'success':'warn'}">${p.ready?'Готово':'Нет'}</span><div class="calibration-copy"><b>${esc(p.label)}</b><small>${p.ready?'Координаты записаны':'Требуется калибровка'}</small></div></div>`).join('')||'<div class="empty">Файл калибровки не найден.</div>';}
 $('[data-telegram-tab="chats"]').onclick=()=>setTelegramTab('chats');$('[data-telegram-tab="music"]').onclick=()=>setTelegramTab('music');
 $('#manageTelegramContacts').onclick=openTelegramContacts;
 $('#addTelegramContact').onclick=()=>{telegramDraft.push({name:'',username:'',aliases:[]});renderTelegramContacts();};$('#cancelTelegramContacts').onclick=()=>$('#telegramContactsModal').classList.remove('show');$('#saveTelegramContacts').onclick=async()=>{const next=[...$('#telegramContactsList').querySelectorAll('[data-contact-row]')].map(row=>({name:row.querySelector('[data-contact-name]').value.trim(),username:row.querySelector('[data-contact-username]').value.trim().replace(/^@/,''),aliases:row.querySelector('[data-contact-aliases]').value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)}));if(!api){state.telegram_contacts=next;$('#telegramContactsModal').classList.remove('show');renderTelegramManager();toast('Предпросмотр: контакты не сохранены на диск.');return;}const r=await api.save_telegram_contacts(next);if(!r.ok){toast(r.error||'Не удалось сохранить контакты.');return;}$('#telegramContactsModal').classList.remove('show');await loadState();toast(r.restart_required?'Контакты сохранены. Перезапусти Helper для применения.':'Контакты Telegram сохранены.');};
@@ -3137,6 +3148,41 @@ async function saveTelegramSettings(){
   await loadState();const text=r.restart_required?'Сохранено · требуется перезапуск Helper':'Сохранено';statusIds.forEach(id=>setSaveFeedback(id,text,'saved'));
  }catch(error){statusIds.forEach(id=>setSaveFeedback(id,'Не удалось сохранить изменения','error'));toast(String(error));}
 }
+/* ---- Telegram: link the desktop client ---- */
+function renderTelegramClient(){
+ const badge=$('#telegramClientBadge');if(!badge)return;
+ const c=state?.telegram_client||{bound:false,path:'',missing:false,candidates:[]};
+ const hasFound=!!(c.candidates&&c.candidates.length);
+ badge.textContent=c.bound?'Привязан':(c.missing?'Файл не найден':'Не привязан');
+ badge.className='tg-badge '+(c.bound?'ok':'warn');
+ $('#telegramClientPath').textContent=c.path||'Файл Telegram.exe пока не выбран.';
+ $('#telegramClientHint').textContent=c.bound
+  ?'Helper запускает и использует это приложение для избранного, голосовых сообщений и музыки.'
+  :'Без привязки не работают команды, которым нужно приложение Telegram: избранное, голосовые сообщения и музыка. Открытие чатов по ссылкам работает и так.'+(hasFound?'':' Telegram.exe не найден в обычных папках, выбери файл вручную.');
+ $('#telegramClientClear').hidden=!c.path;
+ $('#telegramClientDetect').hidden=c.bound||!hasFound;
+}
+async function bindTelegramClient(path){
+ if(!api)return toast('Привязка доступна в приложении Atroba.');
+ const r=await api.save_telegram_executable(path);
+ if(!r.ok){toast(r.error||'Не удалось привязать Telegram.');return;}
+ await loadState();renderTelegramManager();renderCommands();
+ toast(r.restart_required?'Telegram привязан. Перезапусти Helper, чтобы изменение вступило в силу.':'Telegram привязан.');
+}
+$('#telegramClientDetect').onclick=()=>{const c=state?.telegram_client;if(c&&c.candidates&&c.candidates[0])bindTelegramClient(c.candidates[0]);};
+$('#telegramClientBrowse').onclick=async()=>{
+ if(!api)return toast('Выбор файла доступен в приложении Atroba.');
+ const r=await api.browse_telegram_executable();
+ if(!r.ok){if(!r.cancelled)toast(r.error||'Не удалось выбрать файл.');return;}
+ bindTelegramClient(r.path);
+};
+$('#telegramClientClear').onclick=async()=>{
+ if(!api)return;
+ if(!await ccConfirm('Снять привязку Telegram? Команды, которым нужно приложение Telegram, перестанут работать.',{title:'Отвязать Telegram?',confirmText:'Отвязать'}))return;
+ const r=await api.clear_telegram_executable();
+ if(!r.ok){toast(r.error||'Не удалось снять привязку.');return;}
+ await loadState();renderTelegramManager();renderCommands();toast('Привязка Telegram снята.');
+};
 $('#saveTelegramSettingsChats').onclick=saveTelegramSettings;$('#saveTelegramSettingsMusic').onclick=saveTelegramSettings;
 $('#refreshMusicCalibration').onclick=async()=>{await loadState();renderTelegramManager();toast('Состояние калибровки обновлено.');};
 $('#runMusicCalibration').onclick=async()=>{if(!api){toast('Калибровка доступна в приложении Atroba.');return;}const r=await api.run_builtin_calibration('music');if(!r.ok)toast(r.error||'Не удалось запустить калибровку.');else toast('Калибровка открыта в отдельном окне. Следуй инструкциям.');};
@@ -3678,7 +3724,7 @@ function toast(text,opts){
 
 /* ---- Restart banner ---- */
 const ccRestart={pending:new Map(),dismissed:false,busy:false};
-const CC_RESTART_LABELS={save_applications:'Приложения',save_folders:'Области поиска',save_file_types:'Типы файлов',save_voice_settings:'Голоса',create_voice_profile:'Голоса',delete_voice_profile:'Голоса',add_voice_sound:'Голоса',save_weather_city:'Город погоды',save_custom_protocols:'Протоколы',delete_custom_protocol:'Протоколы',save_browser_settings:'Браузеры',save_telegram_contacts:'Telegram',save_telegram_settings:'Telegram',set_microphone_device:'Микрофон'};
+const CC_RESTART_LABELS={save_applications:'Приложения',save_folders:'Области поиска',save_file_types:'Типы файлов',save_voice_settings:'Голоса',create_voice_profile:'Голоса',delete_voice_profile:'Голоса',add_voice_sound:'Голоса',save_weather_city:'Город погоды',save_custom_protocols:'Протоколы',delete_custom_protocol:'Протоколы',save_browser_settings:'Браузеры',save_telegram_contacts:'Telegram',save_telegram_settings:'Telegram',save_telegram_executable:'Telegram',clear_telegram_executable:'Telegram',set_microphone_device:'Микрофон'};
 function ccWrapApi(raw){
  return new Proxy(raw,{get(target,key){
   const value=target[key];
@@ -5083,6 +5129,18 @@ if(window.pywebview) init(); else setTimeout(()=>{if(!window.pywebview&&!initDon
 .tip-card[hidden],.tip-say[hidden],#tipTry[hidden]{display:none!important}
 @media(max-width:1180px){.launcher-body{flex-direction:column}.tip-card{flex:none;width:100%;position:static}}
 @media(max-width:860px){.launcher-body .module-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Telegram client binding */
+.telegram-client-card{margin-bottom:16px}
+.telegram-client-path{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:12px}
+.telegram-client-actions{display:flex;gap:10px;flex-wrap:wrap}
+.tg-badge{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid var(--line);white-space:nowrap}
+.tg-badge.ok{color:#8be8b0;border-color:rgba(139,232,176,.45);background:rgba(139,232,176,.08)}
+.tg-badge.warn{color:#ffd37a;border-color:rgba(255,211,122,.45);background:rgba(255,211,122,.08)}
+.telegram-client-actions [hidden]{display:none!important}
+.command-warning{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,211,122,.45);background:rgba(255,211,122,.08);color:#ffe3a6;font-size:13px;line-height:1.55}
+.command-warning b{color:#ffd37a}
+.about-link-icon.site{background:linear-gradient(145deg,#38d6b8,#3b6df0)}
 </style>
 
 
