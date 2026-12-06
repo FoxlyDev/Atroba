@@ -123,6 +123,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 footer a{text-decoration:none}footer a:hover{color:var(--text)}
 .credits{width:100%;font-size:13px;opacity:.85}
 
+
+/* link tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tile{display:flex;align-items:center;gap:15px;padding:18px 20px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(170deg,var(--panel),var(--bg2));text-decoration:none;transition:.2s}
+.tile:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,0,0,.28)}
+.tile-icon{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,var(--panel2));color:var(--accent);transition:.2s}
+.tile:hover .tile-icon{background:var(--accent);color:var(--accent-ink)}
+.tile-icon svg{width:23px;height:23px}
+.tile-copy{flex:1;min-width:0;display:flex;flex-direction:column}
+.tile-copy b{font-size:16px}
+.tile-copy small{color:var(--muted);font-size:13px;margin-top:2px}
+.tile-go{color:var(--muted);font-size:18px;transition:.2s}
+.tile:hover .tile-go{color:var(--accent);transform:translate(2px,-2px)}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}

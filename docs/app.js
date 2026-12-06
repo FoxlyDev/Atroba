@@ -7,7 +7,8 @@
     releases: base + "/releases",
     source: base,
     issues: base + "/issues",
-    telegram: C.telegram, discord: C.discord, donate: C.donate
+    telegram: C.telegram, discord: C.discord, donate: C.donate,
+    email: C.email ? "mailto:" + C.email : ""
   };
   document.querySelectorAll("[data-link]").forEach(function(a){
     var key = a.dataset.link, url = links[key];
