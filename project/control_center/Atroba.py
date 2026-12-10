@@ -65,6 +65,7 @@ except ImportError as exc:  # pragma: no cover - Windows runtime dependency
 
 from modules.folders import FolderManager, FolderManagerError
 from modules.pins import PinsError, PinsService
+from modules import updater as updater_mod
 from modules.helper.config_store import ensure_data_layout as _ensure_helper_data_layout, load_config as _load_split_helper_config, save_config as _save_split_helper_config
 
 
@@ -81,7 +82,7 @@ LEGACY_APP_DATA_DIR = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "
 AUTOSTART_VALUE_NAME = "Atroba"
 LEGACY_AUTOSTART_VALUE_NAME = "ControlCenter"
 
-APP_VERSION = "1.1"
+APP_VERSION = "1.2"
 APP_CHANNEL = "Релиз"
 # The only external addresses the UI may open in the default browser.
 ABOUT_ALLOWED_LINKS = frozenset({
@@ -1160,6 +1161,10 @@ class HelperPanelApi:
         self._note_hotkey_cfg: dict[str, Any] = {"enabled": False, "key": "N", "ctrl": True, "alt": True, "shift": False}
         self._note_popup_proc: subprocess.Popen | None = None
         self._pins: PinsService | None = None
+        self._update_lock = threading.Lock()
+        self._update_status_lock = threading.Lock()
+        self._update_status: dict[str, Any] = {"state": "idle", "progress": 0, "message": ""}
+        self._update_thread: threading.Thread | None = None
         self._pins_root: Path | None = None
         self._tray = WindowsTrayIcon(self)
         local = self._load_local_settings()
@@ -1304,6 +1309,9 @@ class HelperPanelApi:
         if self._hotkey_thread is None or not self._hotkey_thread.is_alive():
             self._hotkey_thread = threading.Thread(target=self._hotkey_monitor_loop, name="helperGlobalHotkey", daemon=True)
             self._hotkey_thread.start()
+        if self._update_thread is None or not self._update_thread.is_alive():
+            self._update_thread = threading.Thread(target=self._update_loop, name="updateChecker", daemon=True)
+            self._update_thread.start()
         if os.name == "nt" and (self._note_hotkey_thread is None or not self._note_hotkey_thread.is_alive()):
             self._note_hotkey_thread = threading.Thread(target=self._note_hotkey_loop, name="folderNoteHotkey", daemon=True)
             self._note_hotkey_thread.start()
@@ -1561,6 +1569,163 @@ class HelperPanelApi:
             self._add_event("system", text="Запущено удаление Atroba. Приложение закрывается.")
             threading.Timer(0.8, self.exit_from_tray).start()
             return {"ok": True}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    # ------------------------------------------------------------------
+    # Updates: manifest on GitHub Pages + installer in GitHub Releases
+    # ------------------------------------------------------------------
+    def _update_state_path(self) -> Path:
+        return APP_DATA_DIR / "update_state.json"
+
+    def _update_can_install_here(self) -> bool:
+        return self._find_uninstaller() is not None   # only a copy installed by Setup can be updated in place
+
+    def _update_cached_manifest(self) -> dict[str, Any] | None:
+        raw = updater_mod.load_state(self._update_state_path()).get("manifest")
+        try:
+            return updater_mod.parse_manifest(raw) if raw else None
+        except updater_mod.UpdateError:
+            return None
+
+    def _update_payload(self, manifest: dict[str, Any] | None, offline: bool = False) -> dict[str, Any]:
+        state = updater_mod.load_state(self._update_state_path())
+        return updater_mod.build_payload(
+            manifest, current=APP_VERSION, dismissed=str(state.get("dismissed", "")),
+            can_install_here=self._update_can_install_here(), offline=offline,
+            checked_at=float(state.get("last_check", 0) or 0),
+        )
+
+    def _update_auto_enabled(self) -> bool:
+        try:
+            prefs = self._sanitize_ui_prefs(self._load_local_settings().get("ui_prefs"))
+            return prefs.get("update_check", True) is not False
+        except Exception:
+            return True
+
+    def _update_loop(self) -> None:
+        if self._hotkey_stop.wait(8.0):
+            return
+        while True:
+            try:
+                if self._update_auto_enabled():
+                    self.check_for_updates()
+            except Exception:
+                pass
+            if self._hotkey_stop.wait(6 * 3600):
+                return
+
+    def check_for_updates(self, force: bool = False) -> dict[str, Any]:
+        """Ask the manifest on GitHub Pages whether a newer version exists (the app keeps working offline)."""
+        try:
+            with self._update_lock:
+                try:
+                    manifest = updater_mod.fetch_manifest(user_agent=f"Atroba/{APP_VERSION}")
+                except updater_mod.UpdateError as exc:
+                    result = self._update_payload(self._update_cached_manifest(), offline=True)
+                    result["error"] = str(exc)
+                    return result
+                state = updater_mod.load_state(self._update_state_path())
+                state["manifest"] = manifest
+                state["last_check"] = time.time()
+                updater_mod.save_state(self._update_state_path(), state)
+                return self._update_payload(manifest)
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def get_update_info(self) -> dict[str, Any]:
+        """The last known update state without touching the network."""
+        try:
+            return self._update_payload(self._update_cached_manifest())
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def dismiss_update(self, version: str = "") -> dict[str, Any]:
+        """Hide the update banner until a version newer than this one is published."""
+        try:
+            state = updater_mod.load_state(self._update_state_path())
+            known = str(state.get("dismissed", ""))
+            candidate = str(version or "").strip()
+            if candidate and (not known or updater_mod.is_newer(candidate, known)):
+                state["dismissed"] = candidate
+                updater_mod.save_state(self._update_state_path(), state)
+            return self.get_update_info()
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def get_update_status(self) -> dict[str, Any]:
+        with self._update_status_lock:
+            return dict(self._update_status)
+
+    def _update_set(self, **values: Any) -> None:
+        with self._update_status_lock:
+            self._update_status.update(values)
+
+    def install_update(self) -> dict[str, Any]:
+        """Download the installer from the release, verify it, then close Atroba and run it silently."""
+        try:
+            if self._folder_operation_active:
+                return {"ok": False, "error": "Сейчас выполняется шифрование или расшифровка папки. Дождись окончания операции."}
+            if not self._update_can_install_here():
+                return {"ok": False, "error": "Эта копия Atroba запущена не из установщика, поэтому автоматически её обновить нельзя. Скачай новую версию со страницы релиза."}
+            manifest = self._update_cached_manifest()
+            if not manifest or not updater_mod.is_newer(manifest["latest"], APP_VERSION):
+                return {"ok": False, "error": "Нет доступного обновления."}
+            if not manifest.get("installer"):
+                return {"ok": False, "error": "Для этой версии нет файла установщика. Скачай её со страницы релиза."}
+            with self._update_status_lock:
+                if self._update_status.get("state") in {"downloading", "installing"}:
+                    return {"ok": True, "already": True}
+                self._update_status = {"state": "downloading", "progress": 0, "message": "Скачиваю обновление…"}
+            threading.Thread(target=self._update_install_worker, args=(manifest,), name="updateInstall", daemon=True).start()
+            return {"ok": True}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    def _update_install_worker(self, manifest: dict[str, Any]) -> None:
+        import tempfile
+        try:
+            installer = manifest["installer"]
+            destination = Path(tempfile.gettempdir()) / "Atroba-update" / f"Atroba-setup-{manifest['latest']}.exe"
+
+            def progress(done: int, total: int) -> None:
+                self._update_set(progress=round(done * 100 / total, 1) if total else 0, done=done, total=total)
+
+            updater_mod.download_installer(
+                installer["url"], destination, installer["sha256"], installer["size"],
+                user_agent=f"Atroba/{APP_VERSION}", progress=progress,
+            )
+            self._update_set(state="installing", progress=100, message="Устанавливаю обновление. Atroba закроется и запустится снова.")
+            # Same trick as for uninstalling: start the installer outside Atroba's process tree, after a short pause.
+            command = (f'cmd.exe /c ping -n 6 127.0.0.1 >nul & "{destination}" /SILENT /SUPPRESSMSGBOXES /NORESTART '
+                       f'/RESTARTAPP=1 /DIR="{APP_DIR}"')
+            started = _spawn_outside_job(command, str(destination.parent))
+            if not started:
+                try:
+                    subprocess.Popen(
+                        command, cwd=str(destination.parent), close_fds=True,
+                        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "CREATE_BREAKAWAY_FROM_JOB", 0x01000000),
+                    )
+                    started = True
+                except OSError:
+                    started = False
+            if not started:
+                raise updater_mod.UpdateError("Не удалось запустить установку обновления.")
+            self._add_event("system", text=f"Установка обновления {manifest['latest']}: Atroba закрывается.")
+            threading.Timer(1.0, self.exit_from_tray).start()
+        except updater_mod.UpdateError as exc:
+            self._update_set(state="error", message=str(exc))
+        except Exception as exc:
+            self._update_set(state="error", message=f"Ошибка обновления: {exc}")
+
+    def open_update_link(self, url: str = "") -> dict[str, Any]:
+        """Open a release/news link. Only the project's own GitHub addresses are allowed."""
+        try:
+            import webbrowser
+            target = updater_mod.safe_link(url, updater_mod.RELEASES_URL)
+            webbrowser.open(target, new=2)
+            return {"ok": True, "url": target}
         except Exception as exc:
             return {"ok": False, "error": str(exc)}
 
@@ -5877,6 +6042,12 @@ class HelperPanelApi:
         orb_animation = value.get("orb_animation")
         if isinstance(orb_animation, bool):
             clean["orb_animation"] = orb_animation
+        update_check = value.get("update_check")
+        if isinstance(update_check, bool):
+            clean["update_check"] = update_check
+        fullscreen_key = str(value.get("fullscreen_key", "")).strip().upper()
+        if re.fullmatch(r"F([1-9]|1[0-2])", fullscreen_key):
+            clean["fullscreen_key"] = fullscreen_key
         raw_note_hotkey = value.get("folder_note_hotkey")
         if isinstance(raw_note_hotkey, dict):
             key = str(raw_note_hotkey.get("key", "N")).strip().upper()

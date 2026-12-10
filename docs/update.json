@@ -1,0 +1,20 @@
+{
+  "latest": "1.2",
+  "released": "2026-12-20",
+  "title": "Atroba 1.2",
+  "notes": [
+    "Полноэкранный режим по клавише F11 (выход по Esc)",
+    "Автоматические обновления и карточка новостей на главной"
+  ],
+  "release_url": "https://github.com/FoxlyDev/Atroba/releases/tag/v1.2",
+  "news": {
+    "title": "Atroba 1.2: обновления прямо в программе",
+    "text": "Теперь Atroba сама сообщает о новых версиях и обновляется в один клик. Полноэкранный режим включается клавишей F11, а выходит из него Esc.",
+    "url": "https://github.com/FoxlyDev/Atroba/releases/tag/v1.2"
+  },
+  "installer": {
+    "url": "https://github.com/FoxlyDev/Atroba/releases/download/v1.2/Atroba-setup.exe",
+    "sha256": "ЗАМЕНИТЕ-НА-SHA256-ИЗ-OUTPUT-UPDATE-JSON",
+    "size": 0
+  }
+}

@@ -1252,6 +1252,12 @@ body.folder-operation-running *{cursor:progress!important;}
         <button class="btn helper-only" id="connectBtn" data-topbar-context="home" type="button">Подключить проект</button>
       </div>
     </header>
+    <div class="update-banner" id="updateBanner" hidden>
+      <span class="update-icon">⬆</span>
+      <div class="update-copy"><b id="updateBannerTitle">Доступно обновление</b><small id="updateBannerText"></small>
+        <div class="update-progress" id="updateProgress" hidden><i id="updateProgressBar"></i></div></div>
+      <div class="update-actions"><button class="btn primary" id="updateInstall" type="button">Установить обновление</button><button class="btn" id="updateDetails" type="button">Что нового</button><button class="icon-btn" id="updateDismiss" type="button" title="Скрыть, пока не выйдет более новая версия" aria-label="Скрыть">×</button></div>
+    </div>
     <div class="content">
       <section class="page active" id="page-launcher">
         <div class="page-head"><div><div class="eyebrow">Общий центр управления</div><h1>Рабочее пространство</h1><p class="lead">Состояние модулей и быстрый переход к ним. Модули можно включать и отключать прямо на карточках.</p></div></div>
@@ -1282,6 +1288,7 @@ body.folder-operation-running *{cursor:progress!important;}
             <div class="module-footer"><label class="module-switch"><input type="checkbox" id="modulePinsEnabled" checked> Модуль включён</label><button class="btn primary" id="openPinsModule" type="button">Открыть Pins →</button></div>
           </article>
         </div>
+<div class="launcher-side">
 <aside class="tip-card" id="tipCard" aria-live="polite">
   <div class="tip-top"><span class="tip-badge" id="tipBadge">Совет дня</span><span class="tip-module" id="tipModule"></span></div>
   <h2 id="tipTitle">…</h2>
@@ -1290,6 +1297,13 @@ body.folder-operation-running *{cursor:progress!important;}
   <div class="tip-actions"><button class="btn primary" id="tipTry" type="button" hidden>Открыть раздел →</button><button class="btn" id="tipNext" type="button">🎲 Другой совет</button></div>
   <div class="tip-count" id="tipCount"></div>
 </aside>
+<aside class="news-card" id="newsCard" role="link" tabindex="0" data-url="">
+  <div class="tip-top"><span class="tip-badge">Новости</span><span class="tip-module" id="newsVersion"></span></div>
+  <h2 id="newsTitle">Новости Atroba</h2>
+  <p id="newsText"></p>
+  <div class="news-more">Подробнее… →</div>
+</aside>
+</div>
 </div>
         <div class="empty launcher-empty" id="moduleGridEmpty" style="display:none">Все модули скрыты. Открой настройки Atroba и включи отображение хотя бы одного модуля. <button class="btn" id="openCenterSettingsFromEmpty" type="button">Настройки</button></div>
         <div class="launcher-note">Если включён только один модуль и ничего не скрыто, при следующем запуске Atroba сразу откроет его главную страницу.</div>
@@ -1309,8 +1323,12 @@ body.folder-operation-running *{cursor:progress!important;}
             <label class="center-setting-toggle"><input type="checkbox" id="autostartEnabled" disabled> Запускать вместе с Windows</label>
           </div>
           <div class="card center-setting-card">
-            <div class="center-setting-copy"><h2>Режим окна</h2><p>Разверни Atroba на весь экран. Повторное нажатие вернёт обычный размер окна.</p></div>
-            <button class="btn" id="fullscreenToggle" type="button">Включить полноэкранный режим</button>
+            <div class="center-setting-copy"><h2>Режим окна</h2><p>Разверни Atroba на весь экран кнопкой или клавишей (по умолчанию F11). Выйти из полноэкранного режима можно клавишей Esc.</p></div>
+            <div class="center-setting-actions"><button class="btn" id="fullscreenKeyBtn" type="button">Клавиша: F11</button><button class="btn" id="fullscreenToggle" type="button">Включить полноэкранный режим</button></div>
+          </div>
+          <div class="card center-setting-card">
+            <div class="center-setting-copy"><h2>Обновления</h2><p>Atroba раз в несколько часов проверяет на сайте проекта, не вышла ли новая версия. Обновление скачивается, устанавливается и перезапускает программу, настройки и данные сохраняются.</p><div class="tiny" id="updateStatusText" style="margin-top:9px">Проверка ещё не выполнялась.</div></div>
+            <div class="center-setting-actions"><label class="center-setting-toggle"><input type="checkbox" id="updateAutoCheck" checked> Проверять автоматически</label><button class="btn" id="updateCheckNow" type="button">Проверить сейчас</button><button class="btn primary" id="updateInstallSettings" type="button" hidden>Установить обновление</button></div>
           </div>
           <div class="card center-setting-card">
             <div class="center-setting-copy"><h2>Мастер первой настройки</h2><p>Папка проекта, микрофон, проверка голоса и клавиша Push-to-talk — по шагам. Можно пройти снова в любой момент.</p></div>
@@ -1395,7 +1413,7 @@ body.folder-operation-running *{cursor:progress!important;}
             <div class="about-tagline">Control Center</div>
             <p>Единое рабочее пространство, в котором собраны голосовой помощник, защита и описание папок и сезонные эффекты рабочего стола. Каждый модуль можно включить, скрыть или открыть в один клик.</p>
             <div class="about-badges">
-              <span class="about-badge">Версия <span id="aboutVersion">1.1</span></span>
+              <span class="about-badge">Версия <span id="aboutVersion">1.2</span></span>
               <span class="about-badge release"><i></i><span id="aboutChannel">Релиз</span></span>
               <span class="about-badge">Helper</span><span class="about-badge">Folders</span><span class="about-badge">Weather</span>
             </div>
@@ -1455,7 +1473,7 @@ body.folder-operation-running *{cursor:progress!important;}
           </div>
         </div>
 
-        <div class="about-foot"><span>© 2026 FoxlyDev · Atroba <span id="aboutVersionFoot">1.1</span></span></div>
+        <div class="about-foot"><span>© 2026 FoxlyDev · Atroba <span id="aboutVersionFoot">1.2</span></span></div>
       </section>
 
       <section class="page" id="page-uninstall">
@@ -2156,6 +2174,102 @@ function tipGo(){
 }
 $('#tipNext').onclick=tipNext;
 $('#tipTry').onclick=tipGo;
+/* ---- Fullscreen key (F11 by default, Esc leaves) ---- */
+let fullscreenKey='F11',capturingFsKey=false;
+function applyFullscreenKey(code,persist){
+ if(!/^F([1-9]|1[0-2])$/.test(code))return;
+ fullscreenKey=code;const b=$('#fullscreenKeyBtn');if(b)b.textContent='Клавиша: '+code;
+ if(persist)ccQueueUiPrefs({fullscreen_key:code});
+}
+async function fsToggle(){
+ if(!api)return;
+ const r=await api.toggle_fullscreen();
+ if(!r.ok){toast(r.error||'Не удалось изменить режим окна.');return;}
+ fullscreenEnabled=!!r.fullscreen;$('#fullscreenToggle').textContent=fullscreenEnabled?'Вернуться к обычному окну':'Включить полноэкранный режим';
+}
+document.addEventListener('keydown',e=>{
+ if(capturingFsKey){
+  e.preventDefault();e.stopPropagation();
+  if(e.key==='Escape'){capturingFsKey=false;applyFullscreenKey(fullscreenKey,false);return;}
+  if(/^F([1-9]|1[0-2])$/.test(e.code)){capturingFsKey=false;applyFullscreenKey(e.code,true);toast('Клавиша назначена: '+e.code);}
+  else toast('Выбери клавишу F1–F12.');
+  return;
+ }
+ if(capturingPttHotkey||capturingNoteHotkey||e.repeat||e.ctrlKey||e.altKey||e.shiftKey||e.metaKey)return;
+ if(e.code===fullscreenKey){e.preventDefault();fsToggle();return;}
+ if(e.key==='Escape'&&fullscreenEnabled&&!document.querySelector('.modal-backdrop.show,#ccDialog.show')){e.preventDefault();fsToggle();}
+},true);
+$('#fullscreenKeyBtn').onclick=()=>{if(!api)return toast('Назначение клавиши доступно в приложении Atroba.');capturingFsKey=true;$('#fullscreenKeyBtn').textContent='Нажми F1–F12… (Esc — отмена)';};
+
+/* ---- Updates and news ---- */
+let updateInfo=null,updateBusy=false,updateTimer=null;
+function applyUpdateCheck(on,persist){const b=$('#updateAutoCheck');if(b)b.checked=!!on;if(persist)ccQueueUiPrefs({update_check:!!on});}
+function renderNews(){
+ const card=$('#newsCard');if(!card)return;
+ const n=updateInfo&&updateInfo.news;
+ if(n&&(n.title||n.text)){
+  $('#newsTitle').textContent=n.title||('Atroba '+(updateInfo.latest||''));$('#newsText').textContent=n.text||'';
+  $('#newsVersion').textContent=updateInfo.latest?('v'+updateInfo.latest):'';card.dataset.url=n.url||updateInfo.release_url||'';
+ }else{
+  $('#newsTitle').textContent='Новости Atroba';$('#newsText').textContent='Здесь появятся новости и описание последнего обновления. Нужно подключение к интернету.';
+  $('#newsVersion').textContent='';card.dataset.url=(updateInfo&&updateInfo.release_url)||'';
+ }
+}
+function renderUpdate(){
+ const info=updateInfo||{},banner=$('#updateBanner');if(!banner)return;
+ banner.hidden=!(updateBusy||info.show_banner);
+ if(!banner.hidden&&!updateBusy){
+  $('#updateBannerTitle').textContent='Доступна версия '+info.latest;
+  $('#updateBannerText').textContent=info.title&&info.title!=='Atroba '+info.latest?info.title:'Вышла новая версия Atroba.';
+  $('#updateProgress').hidden=true;
+ }
+ $('#updateInstall').hidden=updateBusy;$('#updateDetails').hidden=updateBusy;$('#updateDismiss').hidden=updateBusy;
+ $('#updateInstall').textContent=info.can_install?'Установить обновление':'Скачать';
+ const st=$('#updateStatusText');
+ if(st){
+  st.textContent=!info.known?'Данных об обновлениях пока нет.':info.available?('Доступна версия '+info.latest+(info.dismissed?' (уведомление скрыто).':'.')):('Установлена последняя версия ('+info.current+').');
+  if(info.offline&&info.known)st.textContent+=' Нет связи с сервером, показаны последние известные данные.';
+ }
+ $('#updateInstallSettings').hidden=!(info.available&&!updateBusy);
+ $('#updateInstallSettings').textContent=info.can_install?'Установить обновление':'Скачать';
+ renderNews();
+}
+async function updateRefresh(force){
+ if(!api)return null;
+ try{const r=force?await api.check_for_updates(true):await api.get_update_info();if(r&&r.ok!==false){updateInfo=r;renderUpdate();}return r;}catch(e){return null;}
+}
+async function updatePoll(){
+ clearTimeout(updateTimer);
+ try{
+  const s=await api.get_update_status();
+  $('#updateProgress').hidden=false;$('#updateProgressBar').style.width=Math.max(3,Math.min(100,s.progress||0))+'%';
+  $('#updateBannerTitle').textContent='Обновление до '+((updateInfo&&updateInfo.latest)||'новой версии');$('#updateBannerText').textContent=s.message||'';
+  if(s.state==='error'){updateBusy=false;$('#updateProgress').hidden=true;renderUpdate();toast(s.message||'Ошибка обновления.',{duration:9000});return;}
+ }catch(e){}
+ updateTimer=setTimeout(updatePoll,600);
+}
+async function updateStart(){
+ if(!api||!updateInfo)return;
+ if(!updateInfo.can_install){await api.open_update_link(updateInfo.release_url);return;}
+ if(!await ccConfirm('Atroba скачает версию '+updateInfo.latest+', закроется, установит обновление и запустится снова. Настройки и данные сохранятся. Продолжить?',{title:'Установить обновление?',confirmText:'Установить'}))return;
+ const r=await api.install_update();
+ if(!r.ok){toast(r.error||'Не удалось начать обновление.');return;}
+ updateBusy=true;renderUpdate();updatePoll();
+}
+$('#updateInstall').onclick=updateStart;$('#updateInstallSettings').onclick=updateStart;
+$('#updateDetails').onclick=()=>{if(api&&updateInfo)api.open_update_link(updateInfo.release_url);};
+$('#updateDismiss').onclick=async()=>{if(!api||!updateInfo)return;const r=await api.dismiss_update(updateInfo.latest);if(r&&r.ok!==false)updateInfo=r;renderUpdate();};
+$('#updateCheckNow').onclick=async()=>{
+ if(!api)return toast('Проверка обновлений доступна в приложении Atroba.');
+ $('#updateStatusText').textContent='Проверяю…';
+ const r=await updateRefresh(true);
+ if(!r||r.ok===false)toast('Не удалось проверить обновления.');else if(r.offline)toast('Нет связи с сервером обновлений.');else toast(r.available?('Доступна версия '+r.latest+'.'):'У тебя последняя версия.');
+};
+$('#updateAutoCheck').addEventListener('change',e=>applyUpdateCheck(e.target.checked,true));
+$('#newsCard').onclick=()=>{const u=$('#newsCard').dataset.url;if(api&&u)api.open_update_link(u);};
+$('#newsCard').addEventListener('keydown',e=>{if(e.key==='Enter')$('#newsCard').click();});
+setTimeout(()=>updateRefresh(false),1500);setTimeout(()=>updateRefresh(false),12000);setInterval(()=>updateRefresh(false),60000);
+
 /* ---- About Atroba ---- */
 async function openExternalLink(url){
  try{
@@ -3531,7 +3645,7 @@ $('#quickPttToggle').onclick=async()=>{if(!api)return toast('Push-to-talk дос
 $('#settingsMicToggle').onclick=async()=>{if(!api)return toast('Управление микрофоном доступно в приложении Atroba.');const current=await api.get_voice_control_state();const result=await api.set_microphone_enabled(!current.microphone_enabled);if(!result.ok)toast(result.error||'Не удалось изменить состояние микрофона.');await refreshVoiceControlUI();};
 $('#capturePushToTalkHotkey').onclick=()=>{if(!api)return toast('Настройка глобальной клавиши доступна в приложении Atroba.');capturingPttHotkey=true;$('#capturePushToTalkHotkey').textContent='Нажми клавишу… (Esc — отмена)';toast('Нажми одну клавишу. Для Push-to-talk лучше использовать F9 или другую свободную клавишу.');};
 document.addEventListener('keydown',async e=>{if(!capturingPttHotkey)return;e.preventDefault();e.stopPropagation();if(e.key==='Escape'){capturingPttHotkey=false;await afterPttCapture();return;}let code=e.code||'';let key=code.startsWith('Key')?code.slice(3):code.startsWith('Digit')?code.slice(5):code.startsWith('Numpad')?code.slice(6):code.replace(/^Arrow/,'');if(code==='Space')key='SPACE';if(code==='PageUp')key='PAGE_UP';if(code==='PageDown')key='PAGE_DOWN';if(code==='ScrollLock')key='SCROLL_LOCK';if(code==='CapsLock'||code==='Tab'||code==='Enter'||code==='Backspace'||code==='ControlLeft'||code==='ShiftLeft'||code==='AltLeft'||code==='MetaLeft'){toast('Эту клавишу лучше не назначать. Выбери F-клавишу, букву или цифру.');await afterPttCapture();return;}if(!/^F([1-9]|1[0-2])$/.test(key)&&! /^[A-Z]$/.test(key)&&! /^[0-9]$/.test(key)&&!['SPACE','PAUSE','INSERT','DELETE','HOME','END','PAGE_UP','PAGE_DOWN','SCROLL_LOCK'].includes(key)){toast('Эта клавиша не поддерживается.');await afterPttCapture();return;}capturingPttHotkey=false;const result=await api.set_voice_controls(null,key);if(!result.ok)toast(result.error||'Не удалось назначить клавишу.');await afterPttCapture();});
-$('#fullscreenToggle').onclick=async()=>{if(!api)return;const result=await api.toggle_fullscreen();if(!result.ok){toast(result.error||'Не удалось изменить режим окна.');return;}fullscreenEnabled=!!result.fullscreen;$('#fullscreenToggle').textContent=fullscreenEnabled?'Вернуться к обычному окну':'Включить полноэкранный режим';};
+$('#fullscreenToggle').onclick=()=>fsToggle();
 
 async function deleteVoiceProfile(name){
  const profiles=state?.voice_profiles||[];
@@ -4348,7 +4462,7 @@ async function saveBrowserSettingsNow(){
 async function ccLoadPrefs(){
  try{
   const r=await api.get_ui_prefs();
-  if(r&&r.ok){const p=r.prefs||{};if(p.accent)ccApplyAccent(p.accent,{persist:false});if(p.protocol_layout)protocolLayout=p.protocol_layout;if(Array.isArray(p.protocol_favorites))protocolFavorites=p.protocol_favorites;if(p.protocol_appearance&&typeof p.protocol_appearance==='object')protocolAppearance=p.protocol_appearance;if(p.application_layout&&typeof p.application_layout==='object')applicationLayout=p.application_layout;if(p.application_appearance&&typeof p.application_appearance==='object')applicationAppearance=p.application_appearance;if(p.folder_layout&&typeof p.folder_layout==='object')folderLayout=p.folder_layout;if(p.stats_protocol_color)ccApplyStatsProtocolColor(p.stats_protocol_color,{persist:false});if(p.module_icon_colors&&typeof p.module_icon_colors==='object')ccApplyModuleIconColors(p.module_icon_colors,{persist:false});if(typeof p.orb_animation==='boolean')ccApplyOrbAnimation(p.orb_animation,{persist:false});if(p.folder_note_hotkey&&typeof p.folder_note_hotkey==='object')ccApplyNoteHotkey({...noteHotkey,...p.folder_note_hotkey},{persist:false});if(Array.isArray(p.sidebar_nav_collapsed))sidebarNavCollapsed=new Set(p.sidebar_nav_collapsed);renderSidebarNavGroups();renderProtocols();renderApplications();renderFolders();}
+  if(r&&r.ok){const p=r.prefs||{};if(p.accent)ccApplyAccent(p.accent,{persist:false});if(p.protocol_layout)protocolLayout=p.protocol_layout;if(Array.isArray(p.protocol_favorites))protocolFavorites=p.protocol_favorites;if(p.protocol_appearance&&typeof p.protocol_appearance==='object')protocolAppearance=p.protocol_appearance;if(p.application_layout&&typeof p.application_layout==='object')applicationLayout=p.application_layout;if(p.application_appearance&&typeof p.application_appearance==='object')applicationAppearance=p.application_appearance;if(p.folder_layout&&typeof p.folder_layout==='object')folderLayout=p.folder_layout;if(p.stats_protocol_color)ccApplyStatsProtocolColor(p.stats_protocol_color,{persist:false});if(p.module_icon_colors&&typeof p.module_icon_colors==='object')ccApplyModuleIconColors(p.module_icon_colors,{persist:false});if(typeof p.orb_animation==='boolean')ccApplyOrbAnimation(p.orb_animation,{persist:false});if(typeof p.fullscreen_key==='string')applyFullscreenKey(p.fullscreen_key,false);if(typeof p.update_check==='boolean')applyUpdateCheck(p.update_check,false);if(p.folder_note_hotkey&&typeof p.folder_note_hotkey==='object')ccApplyNoteHotkey({...noteHotkey,...p.folder_note_hotkey},{persist:false});if(Array.isArray(p.sidebar_nav_collapsed))sidebarNavCollapsed=new Set(p.sidebar_nav_collapsed);renderSidebarNavGroups();renderProtocols();renderApplications();renderFolders();}
  }catch(e){}
 }
 ['#telegramOpenTimeout','#musicGroupUrl','#musicNavigationWait'].forEach(sel=>{const el=$(sel);if(el){const changed=()=>{['telegramSaveStatusChats','telegramSaveStatusMusic'].forEach(id=>setSaveFeedback(id,'Есть изменения · сохраняю…','saving'));ccAutosave('telegram',saveTelegramSettings,500);};el.addEventListener('input',changed);el.addEventListener('change',changed);}});
@@ -5141,6 +5255,22 @@ if(window.pywebview) init(); else setTimeout(()=>{if(!window.pywebview&&!initDon
 .command-warning{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,211,122,.45);background:rgba(255,211,122,.08);color:#ffe3a6;font-size:13px;line-height:1.55}
 .command-warning b{color:#ffd37a}
 .about-link-icon.site{background:linear-gradient(145deg,#38d6b8,#3b6df0)}
+
+/* update banner, news */
+.update-banner{flex:none;display:flex;align-items:center;gap:14px;margin:12px 24px 0;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 16%,var(--panel)),var(--panel))}
+.update-icon{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink,#06223a);font-weight:800}
+.update-copy{flex:1;min-width:0}.update-copy b{display:block;font-size:14px}.update-copy small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.update-progress{height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}.update-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.update-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.update-banner[hidden],.update-actions [hidden],.update-progress[hidden]{display:none!important}
+.launcher-side{flex:0 0 330px;display:grid;gap:20px;position:sticky;top:12px;align-self:flex-start}
+.launcher-side .tip-card{position:static;flex:none}
+.news-card{display:grid;gap:10px;padding:22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),color-mix(in srgb,var(--accent) 7%,var(--panel)));cursor:pointer;transition:.18s}
+.news-card:hover,.news-card:focus-visible{border-color:var(--accent);transform:translateY(-1px);outline:none}
+.news-card h2{margin:0;font-size:18px;line-height:1.25}
+.news-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.news-more{color:var(--accent);font-size:13px;font-weight:650}
+@media(max-width:1180px){.launcher-side{flex:none;width:100%;position:static}}
 </style>
 
 
