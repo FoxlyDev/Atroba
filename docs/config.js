@@ -2,7 +2,7 @@
 window.ATROBA = {
   user: "FoxlyDev",        // ваш логин на GitHub
   repo: "Atroba",                      // название репозитория
-  version: "1.1",                      // версия, показывается на сайте
+  version: "1.2",                      // версия, показывается на сайте
   installer: "Atroba-setup.exe",       // имя файла установщика в релизе (не меняйте без причины)
   telegram: "https://t.me/foxlydev",                        // ссылка на канал/чат, например https://t.me/name (пусто — кнопка скрыта)
   discord: "https://discord.gg/bDAnuB8nDq",                         // ссылка-приглашение Discord (пусто — кнопка скрыта)
